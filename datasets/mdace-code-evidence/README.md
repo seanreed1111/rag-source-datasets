@@ -12,7 +12,7 @@ Annotations by professional medical coders on 302 inpatient and 52 physician-bil
 
 ## Test questions
 
-The annotations are themselves the answers.
+The annotations are themselves the answers. There is no `eval_cases.jsonl`, because the input would be the hospital notes, which can't be shared.
 
 ## What's easy
 

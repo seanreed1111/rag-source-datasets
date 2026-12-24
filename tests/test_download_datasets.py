@@ -7,20 +7,17 @@ from pathlib import Path
 import httpx2
 import pytest
 
-from dataset_catalog import (
-    Dataset,
+from rag_source_datasets.catalog import (
     DownloadFile,
-    Kind,
-    RawFiles,
     Settings,
     Source,
-    read_checksums,
     sha256_of,
 )
-from download_datasets import (
+from rag_source_datasets.download import (
+    ContactNeededError,
     DownloadError,
     HttpFetcher,
-    download_dataset,
+    download_missing,
     fetch_file,
     unpack,
     visible_text,
@@ -48,18 +45,6 @@ def zip_of(**members: str) -> bytes:
         for name, text in members.items():
             archive.writestr(name.replace("_", "."), text)
     return buffer.getvalue()
-
-
-def dataset(raw_files: RawFiles) -> Dataset:
-    return Dataset(
-        title="Test",
-        kind=Kind.MADE_UP,
-        difficulty="easy",
-        contents="Test files",
-        formats=("xml",),
-        license="MIT",
-        raw_files=raw_files,
-    )
 
 
 def fetcher_with(handler, **settings) -> tuple[HttpFetcher, list[float]]:
@@ -99,38 +84,25 @@ def test_unpack_wants_exactly_one_matching_member(data: bytes):
         unpack(data, Source(url=ARCHIVE, zip_member_suffix=".xml"))
 
 
-@pytest.mark.parametrize(
-    ("raw_files", "recorded"),
-    [
-        (RawFiles.COMMIT_AFTER_DOWNLOAD, {"raw/a.htm": sha256_of(b"first")}),
-        (RawFiles.DOWNLOAD_ONLY, {}),
-    ],
-)
-async def test_records_checksums_only_for_files_that_get_committed(
-    tmp_path: Path, raw_files: RawFiles, recorded: dict[str, str]
-):
+@pytest.fixture
+def folder(tmp_path: Path) -> Path:
     (tmp_path / "downloads.toml").write_text(
         f'[[files]]\npath = "raw/a.htm"\ntitle = "A"\nsources = [{{ url = "{NEWEST}" }}]\n'
     )
+    return tmp_path
+
+
+async def test_a_second_run_downloads_nothing(folder: Path):
     fetcher = FakeFetcher({NEWEST: b"first"})
-
-    assert await download_dataset("test", dataset(raw_files), tmp_path, fetcher) == 0
-    assert (tmp_path / "raw/a.htm").read_bytes() == b"first"
-    assert read_checksums(tmp_path) == recorded
-
-    assert await download_dataset("test", dataset(raw_files), tmp_path, fetcher) == 0
-    assert fetcher.asked == [NEWEST], "a second run fetches nothing"
+    assert await download_missing(folder, fetcher) == 0
+    assert (folder / "raw/a.htm").read_bytes() == b"first"
+    assert await download_missing(folder, fetcher) == 0
+    assert fetcher.asked == [NEWEST]
 
 
-async def test_a_failed_file_is_counted_and_leaves_no_checksums(tmp_path: Path):
-    (tmp_path / "downloads.toml").write_text(
-        f'[[files]]\npath = "raw/a.htm"\ntitle = "A"\nsources = [{{ url = "{NEWEST}" }}]\n'
-    )
-    failures = await download_dataset(
-        "test", dataset(RawFiles.COMMIT_AFTER_DOWNLOAD), tmp_path, FakeFetcher({})
-    )
-    assert failures == 1
-    assert not (tmp_path / "checksums.sha256").exists()
+async def test_a_failed_file_is_counted_and_not_written(folder: Path):
+    assert await download_missing(folder, FakeFetcher({})) == 1
+    assert not (folder / "raw/a.htm").exists()
 
 
 async def test_retries_a_busy_server_with_growing_pauses():
@@ -156,18 +128,20 @@ async def test_tells_the_sec_who_is_asking_and_nobody_else():
         seen[request.url.host] = request.headers["User-Agent"]
         return httpx2.Response(200)
 
-    fetcher, _ = fetcher_with(handler, sec_contact="Test test@example.com")
+    fetcher, _ = fetcher_with(handler, sec_contact="Test test@company.example")
     for host in ("www.sec.gov", "labels.example", "notsec.gov"):
         await fetcher.fetch(f"https://{host}/file")
 
-    assert seen["www.sec.gov"] == "Test test@example.com"
-    assert "test@example.com" not in seen["labels.example"] + seen["notsec.gov"]
+    assert seen["www.sec.gov"] == "Test test@company.example"
+    assert "test@company.example" not in seen["labels.example"] + seen["notsec.gov"]
 
 
-async def test_asks_for_a_contact_before_calling_the_sec():
-    fetcher, _ = fetcher_with(lambda request: httpx2.Response(200), sec_contact=None)
-    with pytest.raises(DownloadError, match="RAG_DATASETS_SEC_CONTACT"):
+@pytest.mark.parametrize("contact", [None, "", "no email", "Your Name you@example.com"])
+async def test_asks_for_a_contact_before_calling_the_sec(contact: str | None):
+    fetcher, pauses = fetcher_with(lambda request: httpx2.Response(200), sec_contact=contact)
+    with pytest.raises(ContactNeededError, match="ask the person you work for"):
         await fetcher.fetch("https://www.sec.gov/file")
+    assert not pauses
 
 
 def test_visible_text_ignores_tags_entities_and_case():

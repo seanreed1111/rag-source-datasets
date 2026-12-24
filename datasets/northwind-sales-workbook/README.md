@@ -15,6 +15,8 @@ The workbook, and a recalculated copy in which every formula has its result.
 
 ## Test questions
 
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+
 - `evals/retrieval.jsonl`: 12 search questions
 - `evals/paraphrase.jsonl`: 6 reworded ones
 - `evals/sql.jsonl`: 4 calculations

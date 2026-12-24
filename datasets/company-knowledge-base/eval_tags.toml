@@ -1,0 +1,17 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
+
+"questions/pto-days" = { difficulty = "easy", skills = ["lookup"] }
+"questions/pto-carryover" = { difficulty = "easy", skills = ["lookup"] }
+"questions/meal-limit" = { difficulty = "easy", skills = ["lookup"] }
+"questions/vocab-mismatch" = { difficulty = "medium", skills = ["paraphrase"] }
+"questions/password-public" = { difficulty = "easy", skills = ["lookup"] }
+"questions/team-plan-price" = { difficulty = "easy", skills = ["lookup"] }
+"questions/acl-hr-denied" = { difficulty = "medium", skills = ["access-control"] }
+"questions/acl-hr-allowed" = { difficulty = "medium", skills = ["access-control"] }
+"questions/acl-eng-denied" = { difficulty = "medium", skills = ["access-control"] }
+"questions/acl-eng-allowed" = { difficulty = "medium", skills = ["access-control"] }
+"questions/acl-public-cannot-see-internal" = { difficulty = "medium", skills = ["access-control"] }
+"questions/out-of-scope" = { difficulty = "easy", skills = ["not-in-data"] }
+"questions/chitchat" = { difficulty = "easy", skills = ["routing"] }

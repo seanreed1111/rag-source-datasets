@@ -1,0 +1,40 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is not here: the original questions already have one.
+
+"questions/Q01" = { skills = ["lookup"] }
+"questions/Q02" = { skills = ["lookup"] }
+"questions/Q03" = { skills = ["lookup"] }
+"questions/Q04" = { skills = ["lookup"] }
+"questions/Q05" = { skills = ["paraphrase", "lookup"] }
+"questions/Q06" = { skills = ["lookup"] }
+"questions/Q07" = { skills = ["lookup"] }
+"questions/Q08" = { skills = ["lookup", "look-alike"] }
+"questions/Q09" = { skills = ["lookup", "look-alike"] }
+"questions/Q10" = { skills = ["lookup", "look-alike"] }
+"questions/Q11" = { skills = ["lookup"] }
+"questions/Q12" = { skills = ["lookup"] }
+"questions/Q13" = { skills = ["lookup"] }
+"questions/Q14" = { skills = ["version", "table-reading"] }
+"questions/Q15" = { skills = ["version"] }
+"questions/Q16" = { skills = ["version"] }
+"questions/Q17" = { skills = ["lookup"] }
+"questions/Q18" = { skills = ["paraphrase", "lookup"] }
+"questions/Q19" = { skills = ["lookup"] }
+"questions/Q20" = { skills = ["paraphrase", "lookup"] }
+"questions/Q21" = { skills = ["lookup"] }
+"questions/Q22" = { skills = ["multi-source", "calculation"] }
+"questions/Q23" = { skills = ["version"] }
+"questions/Q24" = { skills = ["version"] }
+"questions/Q25" = { skills = ["version"] }
+"questions/Q26" = { skills = ["version", "table-reading", "multi-source"] }
+"questions/Q27" = { skills = ["paraphrase"] }
+"questions/Q28" = { skills = ["version"] }
+"questions/Q29" = { skills = ["version", "multi-source"] }
+"questions/Q30" = { skills = ["version", "calculation"] }
+"questions/Q31" = { skills = ["version", "calculation"] }
+"questions/Q32" = { skills = ["version", "multi-source"] }
+"questions/Q33" = { skills = ["version", "multi-source"] }
+"questions/Q34" = { skills = ["not-in-data"] }
+"questions/Q35" = { skills = ["not-in-data"] }
+"questions/Q36" = { skills = ["not-in-data", "look-alike"] }

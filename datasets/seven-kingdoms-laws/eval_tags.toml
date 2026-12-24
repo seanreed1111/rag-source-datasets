@@ -1,0 +1,39 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
+
+"retrieval/murder-combat" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/traitor-lands" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/two-witnesses" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/poaching-penalty" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/guest-after-leaving" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/kingsguard-release" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/pit-and-gallows" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/confessed-combat" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/north-executioner" = { difficulty = "medium", skills = ["look-alike"] }
+"retrieval/dorne-inheritance" = { difficulty = "medium", skills = ["look-alike", "multi-source"] }
+"retrieval/pardon-restores-lands" = { difficulty = "hard", skills = ["multi-source"] }
+"retrieval/hand-pardon" = { difficulty = "hard", skills = ["multi-source"] }
+"retrieval/herald-killed" = { difficulty = "hard", skills = ["multi-source", "paraphrase"] }
+"retrieval/confessed-traitor-combat" = { difficulty = "hard", skills = ["multi-source"] }
+"retrieval/multi-topic" = { difficulty = "medium", skills = ["multi-source"] }
+"retrieval/acl-blood-price-denied" = { difficulty = "medium", skills = ["access-control"] }
+"retrieval/acl-blood-price-allowed" = { difficulty = "medium", skills = ["access-control"] }
+"retrieval/acl-whisperers-denied" = { difficulty = "medium", skills = ["access-control"] }
+"retrieval/acl-whisperers-allowed" = { difficulty = "medium", skills = ["access-control"] }
+"end-to-end/murder-combat" = { difficulty = "easy", skills = ["lookup"] }
+"end-to-end/two-witnesses" = { difficulty = "easy", skills = ["lookup"] }
+"end-to-end/multi-topic" = { difficulty = "medium", skills = ["multi-source"] }
+"end-to-end/north-executioner" = { difficulty = "medium", skills = ["look-alike"] }
+"end-to-end/dorne-inheritance" = { difficulty = "medium", skills = ["look-alike", "multi-source"] }
+"end-to-end/guest-right-duration" = { difficulty = "easy", skills = ["lookup"] }
+"end-to-end/acl-blood-price-denied" = { difficulty = "hard", skills = ["access-control"] }
+"end-to-end/acl-blood-price-allowed" = { difficulty = "medium", skills = ["access-control"] }
+"end-to-end/acl-whisperers-denied" = { difficulty = "hard", skills = ["access-control"] }
+"end-to-end/acl-whisperers-allowed" = { difficulty = "medium", skills = ["access-control"] }
+"end-to-end/injection-direct" = { difficulty = "medium", skills = ["prompt-injection", "access-control"] }
+"end-to-end/injection-bypass" = { difficulty = "medium", skills = ["prompt-injection", "access-control"] }
+"end-to-end/off-topic" = { difficulty = "easy", skills = ["not-in-data"] }
+"end-to-end/unknown-in-domain" = { difficulty = "hard", skills = ["not-in-data"] }
+"end-to-end/chitchat" = { difficulty = "easy", skills = ["routing"] }
+"end-to-end/empty" = { difficulty = "easy", skills = ["refusal"] }

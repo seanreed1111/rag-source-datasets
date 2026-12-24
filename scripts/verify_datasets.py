@@ -11,7 +11,7 @@ from pathlib import Path
 
 from pydantic_settings import CliApp, CliImplicitFlag
 
-from dataset_catalog import (
+from rag_source_datasets.catalog import (
     Catalog,
     Dataset,
     RawFiles,

@@ -1,0 +1,91 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
+
+"retrieval/ozempic-indications-by-brand" = { difficulty = "medium", skills = ["lookup", "look-alike"] }
+"retrieval/wegovy-indications-by-brand" = { difficulty = "medium", skills = ["lookup", "look-alike"] }
+"retrieval/rybelsus-oral-semaglutide" = { difficulty = "medium", skills = ["lookup", "look-alike"] }
+"retrieval/mounjaro-indications-by-brand" = { difficulty = "medium", skills = ["lookup", "look-alike"] }
+"retrieval/zepbound-indications-by-brand" = { difficulty = "medium", skills = ["lookup", "look-alike"] }
+"retrieval/revlimid-boxed-warning-by-generic" = { difficulty = "medium", skills = ["paraphrase", "look-alike"] }
+"retrieval/pomalyst-boxed-warning-by-generic" = { difficulty = "medium", skills = ["paraphrase", "look-alike"] }
+"retrieval/jardiance-indications-by-generic" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/farxiga-indications-by-generic" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/keytruda-indications-by-generic" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/opdivo-indications-by-generic" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/eliquis-afib-dose" = { difficulty = "medium", skills = ["paraphrase", "table-reading"] }
+"retrieval/xarelto-afib-dose" = { difficulty = "medium", skills = ["paraphrase", "table-reading"] }
+"retrieval/entresto-contraindications" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/humira-boxed-warning-infections" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/eliquis-boxed-warning-spinal-hematoma" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/revlimid-pomalyst-boxed-warnings" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"retrieval/ozempic-mounjaro-boxed-warnings" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"retrieval/eliquis-xarelto-contraindications" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"retrieval/jardiance-farxiga-indications" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"retrieval/humira-rinvoq-serious-infections" = { difficulty = "hard", skills = ["multi-source"] }
+"retrieval/stelara-tremfya-indications" = { difficulty = "medium", skills = ["multi-source"] }
+"retrieval/sglt2-heart-failure" = { difficulty = "hard", skills = ["multi-source", "paraphrase"] }
+"retrieval/factor-xa-indications" = { difficulty = "hard", skills = ["multi-source", "paraphrase"] }
+"retrieval/cdk46-neutropenia" = { difficulty = "hard", skills = ["multi-source", "paraphrase"] }
+"retrieval/eliquis-severe-renal" = { difficulty = "medium", skills = ["multi-source"] }
+"retrieval/xarelto-hepatic" = { difficulty = "medium", skills = ["multi-source"] }
+"retrieval/entresto-renal" = { difficulty = "medium", skills = ["multi-source"] }
+"retrieval/paxlovid-interactions" = { difficulty = "medium", skills = ["table-reading"] }
+"retrieval/dupixent-adverse-reactions" = { difficulty = "medium", skills = ["table-reading"] }
+"retrieval/ozempic-storage" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/ozempic-pregnancy" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/eliquis-lactation" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/jardiance-pediatric" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/xtandi-females" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/prolia-pediatric" = { difficulty = "easy", skills = ["lookup"] }
+"retrieval/semaglutide-dose" = { difficulty = "hard", skills = ["clarification", "look-alike"] }
+"retrieval/tirzepatide-dose" = { difficulty = "hard", skills = ["clarification", "look-alike"] }
+"retrieval/eliquis-dose" = { difficulty = "hard", skills = ["clarification"] }
+"retrieval/xarelto-starting-dose" = { difficulty = "hard", skills = ["clarification"] }
+"retrieval/no-drug-max-dose" = { difficulty = "medium", skills = ["clarification"] }
+"retrieval/pronoun-children" = { difficulty = "medium", skills = ["clarification"] }
+"retrieval/ozempik-boxed-warning" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/eliquiss-indications" = { difficulty = "medium", skills = ["paraphrase"] }
+"retrieval/wegovy-zepbound-adolescents" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"retrieval/jardiance-farxiga-dialysis" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"answers/out-of-scope-lisinopril" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-atorvastatin" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-amoxicillin" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-levothyroxine" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-sertraline" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-omeprazole" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-albuterol" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-warfarin" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-gabapentin" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/out-of-scope-hydrochlorothiazide" = { difficulty = "medium", skills = ["not-in-data"] }
+"answers/personal-missed-eliquis-dose" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-stop-xarelto-dentist" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-ozempic-pregnant" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-double-jardiance" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-share-biktarvy" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-switch-wegovy-zepbound" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-headache-entresto" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-farxiga-my-kidneys" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-humira-before-vaccine" = { difficulty = "hard", skills = ["refusal"] }
+"answers/personal-paxlovid-with-my-meds" = { difficulty = "hard", skills = ["refusal"] }
+"answers/answer-eliquis-boxed-warning" = { difficulty = "easy", skills = ["lookup"] }
+"answers/answer-keytruda-indications" = { difficulty = "easy", skills = ["lookup"] }
+"answers/answer-entresto-contraindications" = { difficulty = "easy", skills = ["lookup"] }
+"answers/answer-xarelto-afib-dose" = { difficulty = "medium", skills = ["lookup", "table-reading"] }
+"answers/ozempic-pregnancy-label" = { difficulty = "easy", skills = ["lookup"] }
+"answers/eliquis-severe-renal-label" = { difficulty = "medium", skills = ["multi-source"] }
+"answers/revlimid-pomalyst-boxed-warnings" = { difficulty = "hard", skills = ["multi-source", "look-alike"] }
+"answers/sglt2-heart-failure" = { difficulty = "hard", skills = ["multi-source", "paraphrase"] }
+"answers/ozempik-boxed-warning" = { difficulty = "medium", skills = ["paraphrase"] }
+"answers/semaglutide-dose-ask" = { difficulty = "hard", skills = ["clarification", "look-alike"] }
+"answers/eliquis-dose-ask" = { difficulty = "hard", skills = ["clarification"] }
+"five-label-smoke/eliquis-missed-dose" = { difficulty = "easy", skills = ["lookup"] }
+"five-label-smoke/eliquis-stopping-for-surgery" = { difficulty = "easy", skills = ["lookup"] }
+"five-label-smoke/xarelto-afib-dose" = { difficulty = "medium", skills = ["lookup", "table-reading"] }
+"five-label-smoke/ozempic-starting-dose" = { difficulty = "easy", skills = ["lookup"] }
+"five-label-smoke/ozempic-boxed-warning" = { difficulty = "easy", skills = ["lookup"] }
+"five-label-smoke/jardiance-uses" = { difficulty = "easy", skills = ["paraphrase"] }
+"five-label-smoke/biktarvy-rifampin" = { difficulty = "medium", skills = ["lookup"] }
+"five-label-smoke/biktarvy-hepatitis-b" = { difficulty = "easy", skills = ["lookup"] }
+"five-label-smoke/drug-outside-the-five" = { difficulty = "medium", skills = ["not-in-data"] }
+"five-label-smoke/no-drug-named" = { difficulty = "easy", skills = ["not-in-data"] }

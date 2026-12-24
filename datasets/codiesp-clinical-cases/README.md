@@ -10,7 +10,9 @@
 
 ## Test questions
 
-The answers are the `.tsv` files beside the texts, kept where the publisher put them.
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+
+- the `*D.tsv` files (diagnosis codes) and the English texts in `raw/`. The procedure codes and evidence positions are in the other `.tsv` files.
 
 ## What's easy
 

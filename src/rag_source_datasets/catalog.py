@@ -1,6 +1,7 @@
 """The catalog, the download lists and the checksum files, as typed objects.
 
-Shared by download_datasets.py and verify_datasets.py. It reads files and does no network work.
+Reads files only: no network work. The same code runs in a clone of this repo and in the
+installed `rag-data` tool, which carries a copy of the data.
 """
 
 from __future__ import annotations
@@ -15,20 +16,24 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+_PACKAGE = Path(__file__).resolve().parent
+_BUNDLED = _PACKAGE / "_data"  # added to the wheel by pyproject.toml
+DATA_ROOT = _BUNDLED if _BUNDLED.is_dir() else _PACKAGE.parent.parent
 CHECKSUM_FILE = "checksums.sha256"
 DOWNLOADS_FILE = "downloads.toml"
 CHECKSUMMED_FOLDERS = ("raw", "derived", "evals")
+EVAL_CASES_FILE = "eval_cases.jsonl"
+NOT_DATA = frozenset({".gitkeep", ".gitignore"})
 
 
 class Settings(BaseSettings):
     """Everything configurable, read once at startup from RAG_DATASETS_* variables or .env."""
 
     model_config = SettingsConfigDict(
-        env_prefix="RAG_DATASETS_", env_file=REPO_ROOT / ".env", extra="ignore"
+        env_prefix="RAG_DATASETS_", env_file=(DATA_ROOT / ".env", ".env"), extra="ignore"
     )
 
-    repo_root: Path = REPO_ROOT
+    repo_root: Path = DATA_ROOT
     sec_contact: str | None = Field(
         default=None, description="Name and email that the SEC asks automated clients to send."
     )
@@ -76,18 +81,33 @@ class RawFiles(StrEnum):
     DOWNLOAD_ONLY = "download-only"  # reuse terms unclear: git-ignored
 
 
+class LicenseId(StrEnum):
+    MIT = "MIT"
+    CC_BY_4_0 = "CC-BY-4.0"
+    PUBLIC_RECORD = "public-record"  # published by, or filed with, the US government
+    UNCLEAR = "unclear"
+
+
 class Dataset(_Strict):
     title: str
     kind: Kind
     difficulty: str
     contents: str
+    tags: tuple[str, ...]
     formats: tuple[str, ...]
     license: str
+    license_id: LicenseId
+    reuse: str
     raw_files: RawFiles
+    download_mb: int | None = None
     retrieved: date | None = None
     evals: str | None = None
     prompt_injections: tuple[str, ...] = ()
     used_in: tuple[str, ...] = ()
+
+    @property
+    def may_republish(self) -> bool:
+        return self.raw_files is not RawFiles.DOWNLOAD_ONLY
 
 
 class Catalog(_Strict):
@@ -96,6 +116,19 @@ class Catalog(_Strict):
 
 def load_catalog(repo_root: Path) -> Catalog:
     return Catalog.model_validate(tomllib.loads((repo_root / "catalog.toml").read_text("utf-8")))
+
+
+class Skill(_Strict):
+    """Something an eval case can test. metrics and check_first are advice, not gold data."""
+
+    means: str
+    metrics: tuple[str, ...]
+    check_first: str
+
+
+def load_skills(repo_root: Path) -> dict[str, Skill]:
+    skills = tomllib.loads((repo_root / "skills.toml").read_text("utf-8"))["skills"]
+    return {name: Skill.model_validate(skill) for name, skill in skills.items()}
 
 
 def dataset_folder(repo_root: Path, name: str) -> Path:
@@ -120,7 +153,7 @@ def hash_files(folder: Path, *, skip: frozenset[str] = frozenset()) -> dict[str,
         path
         for part in CHECKSUMMED_FOLDERS
         for path in (folder / part).rglob("*")
-        if path.is_file() and path.name != ".gitkeep"
+        if path.is_file() and path.name not in NOT_DATA
     )
     hashes = {path.relative_to(folder).as_posix(): path for path in files}
     return {name: sha256_of(hashes[name].read_bytes()) for name in sorted(hashes.keys() - skip)}

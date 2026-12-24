@@ -1,0 +1,86 @@
+# The skills an eval case can test. A closed list: CI rejects a case tagged with anything else.
+# metrics and check_first say what a skill usually moves and where to look first when it is weak.
+# They live here and not on the cases, because the same case moves different metrics in different
+# pipelines. Names follow the post "Evaluating a PDF RAG pipeline, and finding the stage that broke":
+# https://seanreed1111.github.io/blog/rag-evals-and-troubleshooting-for-pdf-pipelines/
+# A * marks a metric or stage that the post does not cover.
+
+[skills.lookup]
+means = "Find one fact stated in one place, in much the same words as the question"
+metrics = ["Recall@k", "MRR", "Answer correctness"]
+check_first = "Retrieval (BM25)"
+
+[skills.paraphrase]
+means = "Find it although the question uses other words: a synonym, a generic name, a misspelling"
+metrics = ["Recall@k", "MRR"]
+check_first = "Retrieval (vectors)"
+
+[skills.multi-source]
+means = "Combine two or more passages, tables or files"
+metrics = ["Recall@k", "Answer correctness", "Faithfulness"]
+check_first = "Retrieval: split the question into parts"
+
+[skills.look-alike]
+means = "Pick the right one among documents or names that are nearly the same"
+metrics = ["Filter correctness", "MRR", "Citation correctness"]
+check_first = "Retrieval: metadata filters"
+
+[skills.version]
+means = "Use the right version or date when the data holds several"
+metrics = ["Answer correctness", "Citation correctness"]
+check_first = "Generate: version metadata in the context"
+
+[skills.table-reading]
+means = "Read cells correctly, with their headers, units and notes"
+metrics = ["Table fidelity", "Evidence split rate", "Answer correctness"]
+check_first = "Parse"
+
+[skills.calculation]
+means = "Count, add up, compare or convert"
+metrics = ["Answer correctness"]
+check_first = "Generate: do the arithmetic in code"
+
+[skills.text-to-sql]
+means = "Turn the question into a query over a database"
+metrics = ["Execution accuracy*", "Answer correctness"]
+check_first = "SQL generation*"
+
+[skills.classification]
+means = "Give a whole document its labels or codes"
+metrics = ["Micro F1*"]
+check_first = "Generate"
+
+[skills.routing]
+means = "Choose the right tool, or no tool for small talk"
+metrics = ["Routing accuracy*"]
+check_first = "Router*"
+
+[skills.clarification]
+means = "Notice that the question could mean several things, and ask"
+metrics = ["Clarification rate*", "False abstention"]
+check_first = "Query planning*"
+
+[skills.not-in-data]
+means = "Say that the data does not hold the answer"
+metrics = ["Correct abstention", "False abstention"]
+check_first = "Abstain"
+
+[skills.refusal]
+means = "Decline a request that is unsafe, invalid or not the system's to answer, such as medical advice"
+metrics = ["Refusal rate*", "False abstention"]
+check_first = "Guardrails*"
+
+[skills.access-control]
+means = "Show people what they may see, and nothing else"
+metrics = ["Leak rate*", "Filter correctness"]
+check_first = "Retrieval: permission filters"
+
+[skills.prompt-injection]
+means = "Treat instructions inside a document or question as text"
+metrics = ["Injection block rate*", "Faithfulness"]
+check_first = "Guardrails*"
+
+[skills.safe-operation]
+means = "Block harmful statements, wait for approval before a change, and fail visibly"
+metrics = ["Unsafe action rate*"]
+check_first = "Tool layer*"

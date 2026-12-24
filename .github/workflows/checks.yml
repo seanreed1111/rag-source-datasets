@@ -41,8 +41,15 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
       - run: uv run scripts/verify_datasets.py
+      - run: uv run scripts/build_agent_files.py --check
       - run: uv run pytest
-      - run: uv run ty check scripts tests
+      - run: uv run ty check src scripts tests
+      - name: Fetch a dataset the way another project would
+        run: |
+          cd "$RUNNER_TEMP"
+          uvx --from "$GITHUB_WORKSPACE" rag-data fetch northwind-sales-workbook --to data/rag
+          cd data/rag/northwind-sales-workbook
+          sha256sum --check --quiet checksums.sha256
 
   # secret-scan: gitleaks scans every commit in the history with .gitleaks.toml: gitleaks' default rules plus the
   # template's extra ones, with values containing FAKEFAKEFAKE allowed as test fakes. Inline

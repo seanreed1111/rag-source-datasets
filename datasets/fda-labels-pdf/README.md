@@ -6,7 +6,29 @@
 
 ## Files
 
-**Not in the repo**, because the reuse terms are unclear (see [SOURCE.md](SOURCE.md)). Run `uv run scripts/download_datasets.py fda-labels-pdf`. It fetches the exact files from the Git history of rag-drug-prescribing-info and checks each SHA-256.
+`raw/` is empty in this repo. A download puts 50 PDFs (81 MB) there, named by brand. They come from the Git history of rag-drug-prescribing-info, and each one is checked against its SHA-256.
+
+## Get the PDFs
+
+**Never commit these files,** here or in another project. They are free to download, but their owner doesn't clearly allow republishing: see [SOURCE.md](SOURCE.md).
+
+**Into another project,** without cloning this repo:
+
+```bash
+COMMIT=$(git ls-remote https://github.com/seanreed1111/rag-source-datasets refs/heads/main | cut -f1)
+RAG_DATA="git+https://github.com/seanreed1111/rag-source-datasets@$COMMIT"
+uvx --from "$RAG_DATA" rag-data fetch fda-labels-pdf --to data/rag
+```
+
+**Into a clone of this repo,** where Git ignores them:
+
+```bash
+git clone https://github.com/seanreed1111/rag-source-datasets.git
+cd rag-source-datasets
+uv sync
+uv run scripts/download_datasets.py fda-labels-pdf
+git status --short                           # prints nothing: there is nothing to commit
+```
 
 ## Test questions
 
