@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local settings (never commit real ones)
+.env
+
+# Raw files whose reuse terms are unclear: downloaded locally, never committed. See each SOURCE.md.
+datasets/fda-labels-xml/raw/*
+datasets/fda-labels-pdf/raw/*
+datasets/cot-symp-icd10/raw/*
+!datasets/*/raw/.gitkeep
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

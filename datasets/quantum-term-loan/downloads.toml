@@ -1,0 +1,176 @@
+# The 19 Quantum Corporation term loan filings on SEC EDGAR (CIK 709283), in date order.
+# Accession numbers and file names come from credit-agreement-rag/corpus/documents.toml.
+# No checksums are pinned yet: no earlier repo recorded them. The first download writes checksums.sha256.
+# expect_text must appear in the visible text; a miss prints a warning, because the phrases
+# were chosen from the titles and never checked against the files.
+
+[[files]]
+path = "raw/2021-08-05-term-loan-credit-and-security-agreement.htm"
+id = "base"
+title = "Term Loan Credit and Security Agreement"
+expect_text = "term loan credit and security agreement"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928321000041/a101quantum-termloancredit.htm" },
+]
+
+[[files]]
+path = "raw/2021-09-30-first-amendment.htm"
+id = "a01"
+title = "First Amendment"
+expect_text = "first amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928321000071/quantum-8xkex102xfirstamen.htm" },
+]
+
+[[files]]
+path = "raw/2022-03-15-second-amendment.htm"
+id = "a02"
+title = "Second Amendment"
+expect_text = "second amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312522077908/d361445dex102.htm" },
+]
+
+[[files]]
+path = "raw/2022-04-25-third-amendment.htm"
+id = "a03"
+title = "Third Amendment (conformed redline)"
+expect_text = "third amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928322000007/quantum-ex102to8xkxthirdam.htm" },
+]
+
+[[files]]
+path = "raw/2023-06-01-fourth-amendment.htm"
+id = "a04"
+title = "Fourth Amendment (conformed copy)"
+expect_text = "fourth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928323000012/termloanfourthamendto.htm" },
+]
+
+[[files]]
+path = "raw/2023-11-10-waiver.htm"
+id = "waiver"
+title = "Waiver"
+expect_text = "waiver"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312523276056/d81462dex101.htm" },
+]
+
+[[files]]
+path = "raw/2024-02-14-fifth-amendment-and-waiver.htm"
+id = "a05"
+title = "Fifth Amendment and Waiver"
+expect_text = "fifth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312524039984/d766314dex101.htm" },
+]
+
+[[files]]
+path = "raw/2024-03-22-sixth-amendment.htm"
+id = "a06"
+title = "Sixth Amendment"
+expect_text = "sixth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312524076507/d818125dex101.htm" },
+]
+
+[[files]]
+path = "raw/2024-05-15-seventh-amendment-and-waiver.htm"
+id = "a07"
+title = "Seventh Amendment and Waiver"
+expect_text = "seventh amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/quantum-ex1052toform10xkte.htm" },
+]
+
+[[files]]
+path = "raw/2024-05-24-eighth-amendment-and-waiver.htm"
+id = "a08"
+title = "Eighth Amendment and Waiver"
+expect_text = "eighth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312524149195/d836470dex101.htm" },
+]
+
+[[files]]
+path = "raw/2024-07-11-ninth-amendment.htm"
+id = "a09"
+title = "Ninth Amendment"
+expect_text = "ninth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312524178588/d860699dex101.htm" },
+]
+
+[[files]]
+path = "raw/2024-08-13-tenth-amendment.htm"
+id = "a10"
+title = "Tenth Amendment (conformed copy)"
+expect_text = "tenth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312524200315/d838107dex101.htm" },
+]
+
+[[files]]
+path = "raw/2024-10-28-eleventh-amendment.htm"
+id = "a11"
+title = "Eleventh Amendment"
+expect_text = "eleventh amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928325000003/quantum-ex101toform10xqq3f.htm" },
+]
+
+[[files]]
+path = "raw/2025-01-27-twelfth-amendment-and-waiver.htm"
+id = "a12"
+title = "Twelfth Amendment and Waiver"
+expect_text = "twelfth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000162828025002693/exhibit102-8xk.htm" },
+]
+
+[[files]]
+path = "raw/2025-04-21-agency-resignation-appointment-and-assumption-agreement.htm"
+id = "agency"
+title = "Agency Resignation, Appointment and Assumption Agreement"
+expect_text = "resignation, appointment and assumption"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928325000058/quantum-ex108to10xqaagency.htm" },
+]
+
+[[files]]
+path = "raw/2025-05-05-thirteenth-amendment.htm"
+id = "a13"
+title = "Thirteenth Amendment"
+expect_text = "thirteenth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928325000058/quantum-ex106to10xqathirte.htm" },
+]
+
+[[files]]
+path = "raw/2025-06-12-fourteenth-amendment.htm"
+id = "a14"
+title = "Fourteenth Amendment"
+expect_text = "fourteenth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000070928325000058/quantum-ex107to10xqafourte.htm" },
+]
+
+[[files]]
+path = "raw/2025-09-23-fifteenth-amendment.htm"
+id = "a15"
+title = "Fifteenth Amendment (conformed redline)"
+expect_text = "fifteenth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312525212374/d12850dex102.htm" },
+]
+
+[[files]]
+path = "raw/2026-06-01-sixteenth-amendment.htm"
+id = "a16"
+title = "Sixteenth Amendment (conformed redline, Conversion Agreement, Warrant)"
+expect_text = "sixteenth amendment"
+sources = [
+  { url = "https://www.sec.gov/Archives/edgar/data/709283/000119312526252718/d35173dex102.htm" },
+]

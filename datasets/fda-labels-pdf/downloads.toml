@@ -1,0 +1,403 @@
+# The 50 drug label PDFs that rag-drug-prescribing-info used until December 2026, 81 MB.
+# They were downloaded from DailyMed in February 2026 and deleted from that repo later, but its git
+# history still serves the exact files. DailyMed itself now serves newer versions.
+
+[[files]]
+path = "raw/biktarvy_prescribing_info.pdf"
+title = "BIKTARVY"
+sha256 = "9651c133d4ba3e06a033840f39859d6a6666559107c3e8a80592fb93cf94fd03"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/biktarvy_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/comirnaty_prescribing_info.pdf"
+title = "COMIRNATY"
+sha256 = "d2d419e09150d383f37841c25fb28b70c2b32c9e14094cd7dc881d8f82b713c3"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/comirnaty_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/cosentyx_prescribing_info.pdf"
+title = "COSENTYX"
+sha256 = "8ade542ac3a5d109503033dc6686576fb9b393fb81162652bb1e48c9f0a0b8b1"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/cosentyx_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/darzalex_prescribing_info.pdf"
+title = "DARZALEX FASPRO"
+sha256 = "7c5c4222ae94ecb81a92e0601f3694eb67c6965e6e53028e94fa1da781aa0d87"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/darzalex_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/dupixent_prescribing_info.pdf"
+title = "DUPIXENT"
+sha256 = "23742268fba758b2dd326cb91d53bf58e340e61c1b91e39870ed2c884291a307"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/dupixent_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/eliquis_prescribing_info.pdf"
+title = "ELIQUIS"
+sha256 = "e081443a755fb3cf3b2a980f66cdee5d4282d2a0a6a08739b451a0f752c451de"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/eliquis_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/entresto_prescribing_info.pdf"
+title = "ENTRESTO"
+sha256 = "9f9b63f8ec70564938b40c4f29ef438ca5f464d51f09e3833f3be21713388b14"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/entresto_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/entyvio_prescribing_info.pdf"
+title = "ENTYVIO"
+sha256 = "39c5f9c7bf5d189d6e66e3aaa95bc67659f9d83feb3e1ef5c9d3317481735091"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/entyvio_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/eylea_prescribing_info.pdf"
+title = "EYLEA"
+sha256 = "48ad59fe7c78f8f0ce817c981f1317bc10bda51357c3f4acdadea2ba11791ebf"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/eylea_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/farxiga_prescribing_info.pdf"
+title = "FARXIGA"
+sha256 = "00b1b5c4cf922e7eb4ee6c4e45cbc569bd2e7f5e2fca204df87653feda0db91f"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/farxiga_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/gardasil_prescribing_info.pdf"
+title = "GARDASIL 9"
+sha256 = "89116e04525c6c730624a9ef30576a9ad14ae5a1479a9fc7803f4a1ed6f584b2"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/gardasil_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/hemlibra_prescribing_info.pdf"
+title = "HEMLIBRA"
+sha256 = "14fa5c4bf408b34bd4e8639eb75a9c654d7817162175d29f82cdf78bcd6c7941"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/hemlibra_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/humira_prescribing_info.pdf"
+title = "HUMIRA"
+sha256 = "0167e9896669526c6d48c12a517365ce15751938b6c9e236dd8c37475c60e237"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/humira_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/ibrance_prescribing_info.pdf"
+title = "IBRANCE"
+sha256 = "718c1faeb12465d3a653bf8a8f7a7e74893d8e103bab16e5149a7049d70417c8"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/ibrance_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/imbruvica_prescribing_info.pdf"
+title = "IMBRUVICA"
+sha256 = "d9c4feb986fc9fed55c5873b74270adf6adb0682126a516764294413e826a223"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/imbruvica_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/imfinzi_prescribing_info.pdf"
+title = "IMFINZI"
+sha256 = "010eceb05623bf0b8fd72dafba748eac232bfec618d355ee8e81b9574a884828"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/imfinzi_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/invega_sustenna_prescribing_info.pdf"
+title = "INVEGA SUSTENNA"
+sha256 = "a037815f04a79540a45743f835bcbe96231181231d9af74216851ccffb2017db"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/invega_sustenna_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/jardiance_prescribing_info.pdf"
+title = "JARDIANCE"
+sha256 = "7a6260186a8d60078e62d83514be9f3ce32ebc2fed5b42e25f3bb9bfeb712a51"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/jardiance_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/keytruda_prescribing_info.pdf"
+title = "KEYTRUDA"
+sha256 = "8cd7732eefc7bdfa8db67bdd2ccb3d3a61a9b90fbc9934c77b4a6e1fd20272f8"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/keytruda_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/lynparza_prescribing_info.pdf"
+title = "LYNPARZA"
+sha256 = "bf9fe2826dca761aaeafc3f4ec2f7d63676a2ee421423e81b0f45b6ced42c565"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/lynparza_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/mounjaro_prescribing_info.pdf"
+title = "MOUNJARO"
+sha256 = "db139a246ed75846b4f898b655596074ab221f47bc5c888e851817123d45cf11"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/mounjaro_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/ocrevus_prescribing_info.pdf"
+title = "OCREVUS"
+sha256 = "e2fc5d726788f8ee49450659b4cb3f6b2818dd3dbdaf22ccb36b63c6ba1d0bd7"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/ocrevus_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/ofev_prescribing_info.pdf"
+title = "OFEV"
+sha256 = "8a6a51a7204068e8ffa530e293397616836d2704bd65e5f98f67eff5cc1a40ae"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/ofev_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/opdivo_prescribing_info.pdf"
+title = "OPDIVO QVANTIG"
+sha256 = "017aa40732444076a9bd52e231573df9f21722b8fe3b9232136c1bc104c9d9ce"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/opdivo_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/orencia_prescribing_info.pdf"
+title = "ORENCIA"
+sha256 = "64bdf3c2d9698a4ed8066dbeae4f2ec466d874375dd3a2eeb68958c3163331f2"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/orencia_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/ozempic_prescribing_info.pdf"
+title = "OZEMPIC"
+sha256 = "d4de3cb11aac04d5b2c795b36eca501ccc9871e2cc798a86d21a7091067f282f"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/ozempic_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/paxlovid_prescribing_info.pdf"
+title = "PAXLOVID"
+sha256 = "83f1ad16eccb939c285f61e9e0b61ef94fb7b400687b1ebae949606958ee3eca"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/paxlovid_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/perjeta_prescribing_info.pdf"
+title = "PERJETA"
+sha256 = "93fb554ea0668eee8ebf9a79bae3be81f28e588c8741e042aa5f632eb41c748c"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/perjeta_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/pomalyst_prescribing_info.pdf"
+title = "POMALYST"
+sha256 = "b4b0a08d15cdb70eba5e720ccef573cb9487ae407d36bbd694fc961448a69955"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/pomalyst_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/prevnar_prescribing_info.pdf"
+title = "PREVNAR 20"
+sha256 = "e7ba7d93623d04be14678630ba632c2d06bb3b1819d74dee8adb6f684cfa164a"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/prevnar_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/prolia_prescribing_info.pdf"
+title = "PROLIA"
+sha256 = "8127189e7484dc536de5e321930d9340849d16a41b843a281eeab6bebfc3dd38"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/prolia_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/revlimid_prescribing_info.pdf"
+title = "REVLIMID"
+sha256 = "eac38d7f04f55d6812199e60ef5c18d988ed0df6c7739b62bf9def55fa2931c2"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/revlimid_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/rinvoq_prescribing_info.pdf"
+title = "RINVOQ/RINVOQ LQ"
+sha256 = "08eacaa3115e1ea1fc62dea660af35a03d0d91610c48c1b5b5706a6e3fab075a"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/rinvoq_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/rybelsus_prescribing_info.pdf"
+title = "RYBELSUS"
+sha256 = "a535cd16b5a364a439b7af0dc3f9070f4adef60e6f0e7d9c9fbe0fdbe8f8157b"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/rybelsus_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/shingrix_prescribing_info.pdf"
+title = "SHINGRIX"
+sha256 = "af5a31ee75764cfea45fdd23bbbb21b1a5a6e3aca611f3ea72626de92feb1791"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/shingrix_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/skyrizi_prescribing_info.pdf"
+title = "SKYRIZI"
+sha256 = "d5d469222209634aacf2eefba8a2fb6247591927578da4f7ed9cdd8c623a20ac"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/skyrizi_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/stelara_prescribing_info.pdf"
+title = "STELARA"
+sha256 = "64f6b59534de837d71fc568d4a312ece1b83d49e2df39a513275fc53c726c150"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/stelara_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/tagrisso_prescribing_info.pdf"
+title = "TAGRISSO"
+sha256 = "4d366ab12296bd34ea7ed85ed4092d1ab7d6bbd78c8c04dd23d9a4df8d58f55d"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/tagrisso_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/tecentriq_prescribing_info.pdf"
+title = "TECENTRIQ HYBREZA"
+sha256 = "1c1f067d818e944232732be8d65ece04297a4277c801fac9bf20d9049d98de3b"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/tecentriq_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/tremfya_prescribing_info.pdf"
+title = "TREMFYA"
+sha256 = "3cd9fd21ca09dd525bdb24f3f4a42393270a0c05ee9187319aeab6a606f97503"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/tremfya_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/trikafta_prescribing_info.pdf"
+title = "TRIKAFTA"
+sha256 = "c7d1428718e2ac438695b0c98afa34051e501592a7adaa9b1a85e00083c5cd69"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/trikafta_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/trulicity_prescribing_info.pdf"
+title = "TRULICITY"
+sha256 = "feeeca59ec847a820c35298923208f850ac8bc8481944c573dad7fd0386d9974"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/trulicity_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/vabysmo_prescribing_info.pdf"
+title = "VABYSMO"
+sha256 = "29ac5fbf5883af5b58d2897def790b4721579e68286541469e3bdb32cb3d3316"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/vabysmo_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/verzenio_prescribing_info.pdf"
+title = "VERZENIO"
+sha256 = "e665559ff348ad3ec1aebf8af92cbd0e6cad91e66226f8aaf5713f2ecc5e7343"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/verzenio_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/vyndaqel_prescribing_info.pdf"
+title = "VYNDAQEL and VYNDAMAX"
+sha256 = "8d2725fb60f520d00e5cb21f85cb031b17125cdcc29f359dfd22e595ca801e56"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/vyndaqel_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/wegovy_prescribing_info.pdf"
+title = "WEGOVY"
+sha256 = "acdd0ca7dbd9294a35f528db679ba8f5b5a7aa5283acff5ded77c3d0ac71862d"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/wegovy_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/xarelto_prescribing_info.pdf"
+title = "XARELTO"
+sha256 = "252b4e1ca7c45af90f2c1f12e436b79ace32a0438de6cf08ffd2b053bd272736"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/xarelto_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/xolair_prescribing_info.pdf"
+title = "XOLAIR"
+sha256 = "c0900d45cd68d3012d33b7e2d14881cf63f8de33105c62d503559038547ef270"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/xolair_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/xtandi_prescribing_info.pdf"
+title = "XTANDI"
+sha256 = "ae12f8aaf98488ad8d9635ef812d1359012d52b0f0b36133733975496de4a840"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/xtandi_prescribing_info.pdf" },
+]
+
+[[files]]
+path = "raw/zepbound_prescribing_info.pdf"
+title = "ZEPBOUND"
+sha256 = "f50d02039a35ea084c8a71bce61c2ba533367762b2691a917c46f1ae9863b98d"
+sources = [
+  { url = "https://raw.githubusercontent.com/seanreed1111/rag-drug-prescribing-info/7cfc509c20dc2a1ae90acd83bb851274e00631b0/prescribing_info/zepbound_prescribing_info.pdf" },
+]

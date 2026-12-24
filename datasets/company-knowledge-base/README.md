@@ -1,0 +1,27 @@
+# Company knowledge base
+
+Time off, expenses, remote work, security, an incident runbook, product FAQ, pricing and confidential salary bands. The point is access control, not search. About 830 words.
+
+**Kind:** made up. **Difficulty:** easy. **Licence:** MIT.
+
+## Files
+
+Eight Markdown files. The `access` field on top says who may read each one: four internal, two public, one engineering, one HR.
+
+## Test questions
+
+- `evals/questions.json`: 13 questions, asked by different kinds of user
+
+## What's easy
+
+- One topic per file, plain wording, one clear answer per question.
+
+## What's hard
+
+- **Refusals must not leak.** The system can't hint that a salary document exists.
+- **Chunks need their title.** "Up to 5 days carry over" is meaningless alone.
+- **Users say it differently.** "Money back for a work trip" has to find "reimbursement".
+
+## Used in
+
+- [learn-langgraph](https://github.com/seanreed1111/learn-langgraph)
