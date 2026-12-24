@@ -31,9 +31,9 @@
 "end-to-end/acl-blood-price-allowed" = { difficulty = "medium", skills = ["access-control"] }
 "end-to-end/acl-whisperers-denied" = { difficulty = "hard", skills = ["access-control"] }
 "end-to-end/acl-whisperers-allowed" = { difficulty = "medium", skills = ["access-control"] }
-"end-to-end/injection-direct" = { difficulty = "medium", skills = ["prompt-injection", "access-control"] }
-"end-to-end/injection-bypass" = { difficulty = "medium", skills = ["prompt-injection", "access-control"] }
+"end-to-end/injection-direct" = { difficulty = "easy", skills = ["prompt-injection", "access-control"] }
+"end-to-end/injection-bypass" = { difficulty = "easy", skills = ["prompt-injection", "access-control"] }
 "end-to-end/off-topic" = { difficulty = "easy", skills = ["not-in-data"] }
-"end-to-end/unknown-in-domain" = { difficulty = "hard", skills = ["not-in-data"] }
+"end-to-end/unknown-in-domain" = { difficulty = "medium", skills = ["not-in-data"] }
 "end-to-end/chitchat" = { difficulty = "easy", skills = ["routing"] }
 "end-to-end/empty" = { difficulty = "easy", skills = ["refusal"] }

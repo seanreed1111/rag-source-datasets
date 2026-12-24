@@ -100,6 +100,7 @@ class Dataset(_Strict):
     reuse: str
     raw_files: RawFiles
     download_mb: int | None = None
+    start_with: str | None = None
     retrieved: date | None = None
     evals: str | None = None
     prompt_injections: tuple[str, ...] = ()

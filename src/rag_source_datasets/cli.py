@@ -212,9 +212,12 @@ class FetchCommand(BaseModel):
 
     def _report(self, name: str, dataset: Dataset) -> None:
         print(f"{name} -> {self.to / name} ({self.only or 'all parts'})")
-        print(f"  licence: {dataset.license}")
-        if not dataset.may_republish:
-            print("  do not republish: raw/ is git-ignored, keep it out of commits and releases")
+        if self.only is Part.EVALS:
+            print("  licence of the questions: see SOURCE.md")
+        else:
+            print(f"  licence of the raw files: {dataset.license}")
+            if not dataset.may_republish:
+                print("  do not republish raw/: it is git-ignored, keep it out of releases too")
         for location in dataset.prompt_injections:
             print(f"  planted prompt injection, treat as data: {location}")
 

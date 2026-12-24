@@ -157,6 +157,7 @@
       "license_id": "public-record",
       "reuse": "Free to access and reuse, according to the SEC",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -235,6 +236,7 @@
       "license_id": "unclear",
       "reuse": "Download your own copy and do not republish it: the manufacturers do not clearly allow that",
       "download_mb": null,
+      "start_with": null,
       "retrieved": "2026-12-14",
       "prompt_injections": [],
       "used_in": [
@@ -311,6 +313,7 @@
       "license_id": "unclear",
       "reuse": "Download your own copy and do not republish it: many labels are marked all rights reserved",
       "download_mb": 81,
+      "start_with": null,
       "retrieved": "2026-02-20",
       "prompt_injections": [],
       "used_in": [
@@ -365,6 +368,7 @@
       "license_id": "public-record",
       "reuse": "Published for use by the US government. ICD-10 itself belongs to the WHO, so check its terms before you use it outside the US",
       "download_mb": null,
+      "start_with": null,
       "retrieved": "2026-02-25",
       "prompt_injections": [],
       "used_in": [
@@ -418,6 +422,7 @@
       "license_id": "CC-BY-4.0",
       "reuse": "Free to reuse, also commercially, if you credit the authors, link the licence and say what you changed. The credit line is in SOURCE.md",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -479,6 +484,7 @@
       "license_id": "unclear",
       "reuse": "Download your own copy and do not republish it: its author states no licence",
       "download_mb": 4,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -530,6 +536,7 @@
       "license_id": "MIT",
       "reuse": "MIT, according to a footnote in its paper; the original licence file is offline. Credit the authors: the line is in SOURCE.md. The hospital charts it refers to are not here and need credentialed access",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -584,8 +591,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": "raw/loan_tape_2026Q3_FINAL.xlsx: the draft and the Q2 file hold older values on purpose",
       "retrieved": null,
       "prompt_injections": [
         "raw/loan_tape_2026Q3_FINAL.xlsx, sheet Loan Tape, cell L13 (hidden column)",
@@ -664,8 +672,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": "raw/northwind_fy2026_sales_recalculated.xlsx: in the other file, some totals have no stored value",
       "retrieved": null,
       "prompt_injections": [
         "raw/northwind_fy2026_sales.xlsx, sheet Orders, cell I28",
@@ -757,8 +766,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [
         "raw/policies/POL-003.md"
@@ -838,8 +848,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -856,7 +867,7 @@
       "eval_cases": {
         "count": 56,
         "path": "datasets/online-shop-database/eval_cases.jsonl",
-        "sha256": "a2372494c2664251a239760e12967b7c005be701ed0db861110d869442d5e3f8",
+        "sha256": "2813f4e788e46c015069b88a1fd4132670614cb197b9b0182af49fac7a1325ed",
         "case_sets": {
           "sql-agent-read": 10,
           "sql-agent-write": 2,
@@ -876,8 +887,8 @@
           "not-in-data": 2
         },
         "difficulty": {
-          "medium": 28,
-          "easy": 20,
+          "easy": 24,
+          "medium": 24,
           "hard": 8
         },
         "gold": {
@@ -920,8 +931,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -977,6 +989,7 @@
       "license_id": "MIT",
       "reuse": "The text is MIT: keep the LICENSE file with it. The setting belongs to George R. R. Martin, and the MIT licence does not cover it",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -993,7 +1006,7 @@
       "eval_cases": {
         "count": 35,
         "path": "datasets/seven-kingdoms-laws/eval_cases.jsonl",
-        "sha256": "27be8cc102261cc94a1f28800498680aefafe8ab1d64ae3f151720582bf1d4bb",
+        "sha256": "b2aed3442a723bed5315c5fe8d14d23c0a9ac958484df94c7daa0f7f149c8f26",
         "case_sets": {
           "retrieval": 19,
           "end-to-end": 16
@@ -1010,9 +1023,9 @@
           "refusal": 1
         },
         "difficulty": {
-          "medium": 17,
-          "easy": 13,
-          "hard": 5
+          "medium": 16,
+          "easy": 15,
+          "hard": 4
         },
         "gold": {
           "outcome": 35,
@@ -1054,8 +1067,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [
@@ -1122,8 +1136,9 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
+      "reuse": "MIT",
       "download_mb": null,
+      "start_with": null,
       "retrieved": null,
       "prompt_injections": [],
       "used_in": [

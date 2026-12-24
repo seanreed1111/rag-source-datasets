@@ -82,9 +82,17 @@ async def test_fetch_copies_one_part_and_records_where_it_came_from(tmp_path: Pa
     assert (tmp_path / name / "eval_cases.jsonl").is_file()
     assert "evals/retrieval.jsonl" in read_checksums(tmp_path / name)
     manifest = json.loads((tmp_path / "rag-data.json").read_text())
-    assert manifest["datasets"][name]["may_republish"] is True
+    assert manifest["datasets"][name]["may_republish_raw_files"] is True
     assert "eval_cases.jsonl" in read_checksums(tmp_path / name)
     assert (tmp_path / name / "LICENSE").is_file()
+
+
+async def test_fetching_one_part_keeps_the_record_of_the_other(tmp_path: Path):
+    name = "northwind-sales-workbook"
+    for part in (None, Part.EVALS):
+        await fetch_dataset(name, CATALOG.datasets[name], DATA_ROOT, tmp_path, part, NoNetwork())
+    manifest = json.loads((tmp_path / "rag-data.json").read_text())
+    assert manifest["datasets"][name]["part"] == "all"
 
 
 async def test_files_that_may_not_be_republished_stay_out_of_git(tmp_path: Path):

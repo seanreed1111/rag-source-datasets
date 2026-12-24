@@ -90,12 +90,16 @@ def record(to: Path, name: str, dataset: Dataset, part: Part | None, missing: in
     """Note what was fetched and from which commit, next to the datasets."""
     path = to / MANIFEST_FILE
     manifest = json.loads(path.read_text("utf-8")) if path.is_file() else {"datasets": {}}
+    commit = installed_commit()
+    before = manifest["datasets"].get(name, {})
+    if before.get("commit") == commit and before["part"] != part:
+        part = None  # the other part is already there
     manifest["datasets"][name] = {
-        "commit": installed_commit(),
+        "commit": commit,
         "part": part or "all",
         "missing_files": missing,
         "license_id": dataset.license_id,
-        "may_republish": dataset.may_republish,
+        "may_republish_raw_files": dataset.may_republish,
     }
     manifest = {"source": REPO_URL, "datasets": dict(sorted(manifest["datasets"].items()))}
     path.write_text(json.dumps(manifest, indent=2) + "\n", "utf-8")
@@ -116,8 +120,8 @@ async def fetch_dataset(
             failures = await download_missing(target, fetcher)
     finally:  # what did arrive is recorded, even if a download needs a contact first
         write_checksums(target, hash_files(target))
-        wanted = load_downloads(target) if part is not Part.EVALS else ()
-        missing = sum(not (target / entry.path).is_file() for entry in wanted)
+        # downloads.toml is there only if the raw files were asked for, now or earlier
+        missing = sum(not (target / entry.path).is_file() for entry in load_downloads(target))
         record(to, name, dataset, part, missing)
     return failures
 

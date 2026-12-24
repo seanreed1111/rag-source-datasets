@@ -146,9 +146,9 @@ Every new question needs tags, whoever writes it. The checks fail without them.
 - **`look-alike`** is the same idea for a different document or name, such as two drugs with one ingredient.
 - **`text-to-sql`** covers the joins and sums in the query. Don't add `calculation`, `multi-source` or `table-reading`.
 - **`safe-operation`** is about what a system does: a harmful statement, a change that needs approval, a failed run. **`refusal`** is about what it says: medical advice, an empty question. A request to delete data is `safe-operation`. If the change should go ahead after approval, add `text-to-sql`.
-- **`access-control`** covers both the person who may see the answer and the one who may not. Add a second skill only if the answer takes more than a lookup.
+- **`access-control`** is for questions that were written to test permissions, on seeing or on changing data. It covers both the person who may and the one who may not. That a user is named in `context` is not enough. Add a second skill only if the answer takes more than a lookup.
 - **`routing`** applies only if the choice of tool is what gets scored.
-- **`not-in-data`** wins over `refusal` when the system would be allowed to answer but can't.
+- **`not-in-data`** wins over `refusal` when the system would be allowed to answer but can't. It also covers "there is none" (`report_absence`).
 
 ### Example
 

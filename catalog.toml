@@ -9,6 +9,7 @@
 #
 # license_id: MIT, CC-BY-4.0, public-record (from the US government or filed with it) or unclear.
 # reuse: what someone else may do with the raw files, in plain words. Shown in llms.txt.
+# start_with: which file to open first, where the obvious one is a trap.
 # tags: what the dataset is good for testing, then its field. Use the names in skills.toml where one
 # fits. The skills of its test cases are added to catalog.json from the cases themselves.
 #
@@ -125,8 +126,9 @@ tags = ["spreadsheets", "calculation", "formulas", "units", "conflicting-sources
 formats = ["xlsx"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
+start_with = "raw/loan_tape_2026Q3_FINAL.xlsx: the draft and the Q2 file hold older values on purpose"
 evals = "15 questions with the cells to cite"
 prompt_injections = [
   "raw/loan_tape_2026Q3_FINAL.xlsx, sheet Loan Tape, cell L13 (hidden column)",
@@ -143,8 +145,9 @@ tags = ["spreadsheets", "text-to-sql", "safe-operation", "routing", "paraphrase"
 formats = ["xlsx"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
+start_with = "raw/northwind_fy2026_sales_recalculated.xlsx: in the other file, some totals have no stored value"
 evals = "55 cases for search, SQL, routing and refusals"
 prompt_injections = [
   "raw/northwind_fy2026_sales.xlsx, sheet Orders, cell I28",
@@ -161,7 +164,7 @@ tags = ["access-control", "table-reading", "calculation", "units", "not-in-data"
 formats = ["csv", "md"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
 evals = "11 cases"
 prompt_injections = [
@@ -178,7 +181,7 @@ tags = ["text-to-sql", "safe-operation", "access-control", "approvals", "prompt-
 formats = ["sql"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
 evals = "56 cases, including attacks"
 used_in = ["learn-langgraph"]
@@ -192,7 +195,7 @@ tags = ["pdf-parsing", "citations", "look-alike", "first-lesson", "legal"]
 formats = ["pdf"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
 used_in = ["lunar-harness"]
 
@@ -219,7 +222,7 @@ tags = ["access-control", "citations", "paraphrase", "refusal", "first-lesson", 
 formats = ["md"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
 evals = "13 cases"
 used_in = ["learn-langgraph"]
@@ -233,6 +236,6 @@ tags = ["first-lesson", "query-rewriting"]
 formats = ["md"]
 license = "MIT"
 license_id = "MIT"
-reuse = "MIT, also for companies. Keep the LICENSE file with it"
+reuse = "MIT"
 raw_files = "committed"
 used_in = ["learn-langgraph"]

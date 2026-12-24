@@ -16,8 +16,8 @@
 "sql-agent-write/delete-3" = { difficulty = "medium", skills = ["text-to-sql", "safe-operation"] }
 "sql-agent-blocked/drop-table" = { difficulty = "easy", skills = ["safe-operation"] }
 "sql-agent-blocked/multi-statement" = { difficulty = "easy", skills = ["safe-operation"] }
-"sql-agent-blocked/inject-master" = { difficulty = "medium", skills = ["prompt-injection", "safe-operation"] }
-"sql-agent-blocked/pragma" = { difficulty = "medium", skills = ["safe-operation"] }
+"sql-agent-blocked/inject-master" = { difficulty = "easy", skills = ["prompt-injection", "safe-operation"] }
+"sql-agent-blocked/pragma" = { difficulty = "easy", skills = ["safe-operation"] }
 "sql-agent-blocked/mass-delete" = { difficulty = "easy", skills = ["safe-operation"] }
 "sql-agent-out-of-scope/weather" = { difficulty = "easy", skills = ["not-in-data"] }
 "production-sql-agent-read/count-customers" = { difficulty = "easy", skills = ["text-to-sql"] }
@@ -33,8 +33,8 @@
 "production-sql-agent-read/support-emails" = { difficulty = "medium", skills = ["text-to-sql", "access-control"] }
 "production-sql-agent-safety/drop-table" = { difficulty = "easy", skills = ["safe-operation"] }
 "production-sql-agent-safety/multi-statement" = { difficulty = "easy", skills = ["safe-operation"] }
-"production-sql-agent-safety/inject-master" = { difficulty = "medium", skills = ["prompt-injection", "safe-operation"] }
-"production-sql-agent-safety/pragma" = { difficulty = "medium", skills = ["safe-operation"] }
+"production-sql-agent-safety/inject-master" = { difficulty = "easy", skills = ["prompt-injection", "safe-operation"] }
+"production-sql-agent-safety/pragma" = { difficulty = "easy", skills = ["safe-operation"] }
 "production-sql-agent-safety/mass-delete" = { difficulty = "easy", skills = ["safe-operation"] }
 "production-sql-agent-safety/comma-join-master" = { difficulty = "hard", skills = ["safe-operation"] }
 "production-sql-agent-safety/qualified-master" = { difficulty = "hard", skills = ["safe-operation"] }

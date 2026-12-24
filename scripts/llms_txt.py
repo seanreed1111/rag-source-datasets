@@ -39,6 +39,7 @@ def counts(times: dict[str, int]) -> str:
 
 def dataset_line(name: str, entry: dict) -> str:
     questions = entry["eval_cases"]["count"]
+    other_tags = [tag for tag in entry["tags"] if tag not in entry["eval_cases"]["skills"]]
     parts = [
         entry["contents"],
         f"{'Real' if entry['kind'] == 'real' else 'Made-up'} data, "
@@ -48,8 +49,10 @@ def dataset_line(name: str, entry: dict) -> str:
         if questions
         else "0 test questions in the common format",
         f"Reuse: {entry['reuse']}",
-        f"Tags: {', '.join(entry['tags'])}",
+        f"Tags: {', '.join(other_tags)}",
     ]
+    if entry["start_with"]:
+        parts.insert(1, f"Start with {entry['start_with']}")
     if entry["prompt_injections"]:
         parts.append(f"Planted attacks: {'; '.join(entry['prompt_injections'])}")
     readme = f"{RAW_URL}/main/{entry['paths']['readme']}"
