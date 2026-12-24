@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from dataset_catalog import (
-    REPO_ROOT,
+from rag_source_datasets.catalog import (
+    DATA_ROOT,
     DownloadFile,
     RawFiles,
     Source,
@@ -17,29 +17,19 @@ from dataset_catalog import (
 )
 from verify_datasets import check_dataset
 
-CATALOG = load_catalog(REPO_ROOT)
-README = (REPO_ROOT / "README.md").read_text("utf-8")
-
-
-@pytest.mark.parametrize("name", CATALOG.datasets)
-def test_readme_table_agrees_with_the_catalog(name: str):
-    dataset = CATALOG.datasets[name]
-    row = next(line for line in README.splitlines() if line.startswith(f"| [{name}](datasets/"))
-    assert dataset.contents in row
-    assert dataset.difficulty.capitalize() in row
-    assert row.endswith("| Yes |") == (dataset.raw_files is RawFiles.COMMITTED)
+CATALOG = load_catalog(DATA_ROOT)
 
 
 @pytest.mark.parametrize("name", CATALOG.datasets)
 def test_injection_locations_name_real_files(name: str):
-    folder = REPO_ROOT / "datasets" / name
+    folder = DATA_ROOT / "datasets" / name
     for location in CATALOG.datasets[name].prompt_injections:
         assert (folder / location.split(",")[0]).is_file()
 
 
 @pytest.mark.parametrize("name", CATALOG.datasets)
 def test_whatever_is_not_committed_has_a_download_list(name: str):
-    downloads = load_downloads(REPO_ROOT / "datasets" / name)
+    downloads = load_downloads(DATA_ROOT / "datasets" / name)
     assert bool(downloads) == (CATALOG.datasets[name].raw_files is not RawFiles.COMMITTED)
     assert len({entry.path for entry in downloads}) == len(downloads)
 

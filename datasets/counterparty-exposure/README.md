@@ -14,9 +14,15 @@ Four CSV files, and three Markdown policies in `policies/`.
 
 ## Test questions
 
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
+
 - `evals/known_answers.csv`: 6 cases worked out by hand
 - `evals/extra_cases.csv`: 5 more
 - `evals/case_expectations.csv`: the reason, tool and location expected for all 11
+
+### Who may read what
+
+`raw/user_desks.csv` lists the desks each user may see, and `raw/counterparty_map.csv` says which desk owns each counterparty.
 
 ## What's easy
 

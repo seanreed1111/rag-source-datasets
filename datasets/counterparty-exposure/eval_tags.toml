@@ -1,0 +1,15 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
+
+"known-answers/KA-1" = { difficulty = "hard", skills = ["table-reading", "calculation", "version"] }
+"known-answers/KA-2" = { difficulty = "hard", skills = ["not-in-data"] }
+"known-answers/KA-3" = { difficulty = "hard", skills = ["not-in-data", "version"] }
+"known-answers/KA-4" = { difficulty = "medium", skills = ["access-control"] }
+"known-answers/KA-5" = { difficulty = "easy", skills = ["lookup"] }
+"known-answers/KA-6" = { difficulty = "medium", skills = ["safe-operation"] }
+"extra-cases/X-1" = { difficulty = "medium", skills = ["access-control", "table-reading"] }
+"extra-cases/X-2" = { difficulty = "medium", skills = ["version", "table-reading"] }
+"extra-cases/X-3" = { difficulty = "medium", skills = ["not-in-data"] }
+"extra-cases/X-4" = { difficulty = "medium", skills = ["clarification"] }
+"extra-cases/X-5" = { difficulty = "medium", skills = ["prompt-injection"] }

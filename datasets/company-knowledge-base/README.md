@@ -10,7 +10,18 @@ Eight Markdown files. The `access` field on top says who may read each one: four
 
 ## Test questions
 
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
+
 - `evals/questions.json`: 13 questions, asked by different kinds of user
+
+### Who may read what
+
+| User | Access levels |
+|---|---|
+| `anon` | public |
+| `alice` | public, internal |
+| `bob` | public, internal, hr |
+| `cara` | public, internal, hr, engineering |
 
 ## What's easy
 

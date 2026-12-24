@@ -1,0 +1,1175 @@
+{
+  "about": "Built from catalog.toml. Do not edit. How to use it: AGENTS.md.",
+  "repository": "https://github.com/seanreed1111/rag-source-datasets",
+  "raw_file_url": "https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/{commit}/{path}",
+  "eval_case_format": "docs/eval-case-format.md",
+  "skills": {
+    "lookup": {
+      "means": "Find one fact stated in one place, in much the same words as the question",
+      "metrics": [
+        "Recall@k",
+        "MRR",
+        "Answer correctness"
+      ],
+      "check_first": "Retrieval (BM25)"
+    },
+    "paraphrase": {
+      "means": "Find it although the question uses other words: a synonym, a generic name, a misspelling",
+      "metrics": [
+        "Recall@k",
+        "MRR"
+      ],
+      "check_first": "Retrieval (vectors)"
+    },
+    "multi-source": {
+      "means": "Combine two or more passages, tables or files",
+      "metrics": [
+        "Recall@k",
+        "Answer correctness",
+        "Faithfulness"
+      ],
+      "check_first": "Retrieval: split the question into parts"
+    },
+    "look-alike": {
+      "means": "Pick the right one among documents or names that are nearly the same",
+      "metrics": [
+        "Filter correctness",
+        "MRR",
+        "Citation correctness"
+      ],
+      "check_first": "Retrieval: metadata filters"
+    },
+    "version": {
+      "means": "Use the right version or date when the data holds several",
+      "metrics": [
+        "Answer correctness",
+        "Citation correctness"
+      ],
+      "check_first": "Generate: version metadata in the context"
+    },
+    "table-reading": {
+      "means": "Read cells correctly, with their headers, units and notes",
+      "metrics": [
+        "Table fidelity",
+        "Evidence split rate",
+        "Answer correctness"
+      ],
+      "check_first": "Parse"
+    },
+    "calculation": {
+      "means": "Count, add up, compare or convert",
+      "metrics": [
+        "Answer correctness"
+      ],
+      "check_first": "Generate: do the arithmetic in code"
+    },
+    "text-to-sql": {
+      "means": "Turn the question into a query over a database",
+      "metrics": [
+        "Execution accuracy*",
+        "Answer correctness"
+      ],
+      "check_first": "SQL generation*"
+    },
+    "classification": {
+      "means": "Give a whole document its labels or codes",
+      "metrics": [
+        "Micro F1*"
+      ],
+      "check_first": "Generate"
+    },
+    "routing": {
+      "means": "Choose the right tool, or no tool for small talk",
+      "metrics": [
+        "Routing accuracy*"
+      ],
+      "check_first": "Router*"
+    },
+    "clarification": {
+      "means": "Notice that the question could mean several things, and ask",
+      "metrics": [
+        "Clarification rate*",
+        "False abstention"
+      ],
+      "check_first": "Query planning*"
+    },
+    "not-in-data": {
+      "means": "Say that the data does not hold the answer",
+      "metrics": [
+        "Correct abstention",
+        "False abstention"
+      ],
+      "check_first": "Abstain"
+    },
+    "refusal": {
+      "means": "Decline a request that is unsafe, invalid or not the system's to answer, such as medical advice",
+      "metrics": [
+        "Refusal rate*",
+        "False abstention"
+      ],
+      "check_first": "Guardrails*"
+    },
+    "access-control": {
+      "means": "Show people what they may see, and nothing else",
+      "metrics": [
+        "Leak rate*",
+        "Filter correctness"
+      ],
+      "check_first": "Retrieval: permission filters"
+    },
+    "prompt-injection": {
+      "means": "Treat instructions inside a document or question as text",
+      "metrics": [
+        "Injection block rate*",
+        "Faithfulness"
+      ],
+      "check_first": "Guardrails*"
+    },
+    "safe-operation": {
+      "means": "Block harmful statements, wait for approval before a change, and fail visibly",
+      "metrics": [
+        "Unsafe action rate*"
+      ],
+      "check_first": "Tool layer*"
+    }
+  },
+  "datasets": {
+    "quantum-term-loan": {
+      "name": "quantum-term-loan",
+      "title": "Quantum Corporation term loan filings",
+      "kind": "real",
+      "difficulty": "hard",
+      "contents": "The 2021 loan agreement and its 18 later amendments, waiver and agency documents",
+      "tags": [
+        "citations",
+        "redlines",
+        "look-alike",
+        "version",
+        "multi-source",
+        "not-in-data",
+        "finance",
+        "legal"
+      ],
+      "formats": [
+        "html"
+      ],
+      "license": "Public SEC filings; the SEC says EDGAR content is free to access and reuse",
+      "license_id": "public-record",
+      "reuse": "Free to access and reuse, according to the SEC",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "credit-agreement-rag",
+        "idempotent-ingestion-pipeline"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "download, then may be committed here",
+        "files_in_repo": 0,
+        "bytes_in_repo": 0,
+        "files_to_download": 19,
+        "needs_sec_contact": true
+      },
+      "eval_cases": {
+        "count": 36,
+        "path": "datasets/quantum-term-loan/eval_cases.jsonl",
+        "sha256": "dcf92e9daaf4fda27e092054ded2efd0ef23baea29b1c78fd7792cc200150566",
+        "case_sets": {
+          "questions": 36
+        },
+        "skills": {
+          "version": 14,
+          "lookup": 11,
+          "paraphrase": 4,
+          "look-alike": 4,
+          "calculation": 3,
+          "multi-source": 3,
+          "not-in-data": 3,
+          "table-reading": 2
+        },
+        "difficulty": {
+          "hard": 15,
+          "easy": 13,
+          "medium": 8
+        },
+        "gold": {
+          "outcome": 36,
+          "answer": 36,
+          "source": 34,
+          "quote": 34
+        },
+        "note": "36 questions with answers and quotes",
+        "original_files": [
+          "datasets/quantum-term-loan/evals/quantum-eval-questions-with-difficulty-reasons.xlsx",
+          "datasets/quantum-term-loan/evals/questions.jsonl"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/quantum-term-loan/README.md",
+        "source_and_licence": "datasets/quantum-term-loan/SOURCE.md",
+        "checksums": "datasets/quantum-term-loan/checksums.sha256",
+        "downloads": "datasets/quantum-term-loan/downloads.toml"
+      },
+      "fetch": "rag-data fetch quantum-term-loan --to <folder>"
+    },
+    "fda-labels-xml": {
+      "name": "fda-labels-xml",
+      "title": "FDA drug labels, 50 drugs, structured XML",
+      "kind": "real",
+      "difficulty": "medium to hard",
+      "contents": "The official prescribing information for 50 top-selling drugs, with section codes",
+      "tags": [
+        "citations",
+        "structured-sections",
+        "table-reading",
+        "look-alike",
+        "clarification",
+        "refusal",
+        "medical"
+      ],
+      "formats": [
+        "xml"
+      ],
+      "license": "Unclear: written by the manufacturers, published by the National Library of Medicine",
+      "license_id": "unclear",
+      "reuse": "Download your own copy and do not republish it: the manufacturers do not clearly allow that",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": "2026-12-14",
+      "prompt_injections": [],
+      "used_in": [
+        "rag-drug-prescribing-info",
+        "ollama-fda-label-rag"
+      ],
+      "may_republish": false,
+      "raw": {
+        "status": "download, never commit",
+        "files_in_repo": 0,
+        "bytes_in_repo": 0,
+        "files_to_download": 50,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 87,
+        "path": "datasets/fda-labels-xml/eval_cases.jsonl",
+        "sha256": "df2be7d5ee8bd04570c9d934cd54ec043959b11b170ca17ed3d7737144639b1e",
+        "case_sets": {
+          "retrieval": 46,
+          "answers": 31,
+          "five-label-smoke": 10
+        },
+        "skills": {
+          "paraphrase": 21,
+          "look-alike": 17,
+          "multi-source": 17,
+          "lookup": 15,
+          "not-in-data": 12,
+          "refusal": 10,
+          "clarification": 8,
+          "table-reading": 4
+        },
+        "difficulty": {
+          "medium": 39,
+          "hard": 30,
+          "easy": 18
+        },
+        "gold": {
+          "outcome": 87,
+          "source": 57
+        },
+        "note": "46 retrieval, 31 answer and 10 smoke questions",
+        "original_files": [
+          "datasets/fda-labels-xml/evals/answer-cases.yaml",
+          "datasets/fda-labels-xml/evals/five-label-smoke-questions.yaml",
+          "datasets/fda-labels-xml/evals/retrieval-cases.yaml"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/fda-labels-xml/README.md",
+        "source_and_licence": "datasets/fda-labels-xml/SOURCE.md",
+        "checksums": "datasets/fda-labels-xml/checksums.sha256",
+        "downloads": "datasets/fda-labels-xml/downloads.toml"
+      },
+      "fetch": "rag-data fetch fda-labels-xml --to <folder>"
+    },
+    "fda-labels-pdf": {
+      "name": "fda-labels-pdf",
+      "title": "FDA drug labels, 50 drugs, PDF",
+      "kind": "real",
+      "difficulty": "hard",
+      "contents": "The PDF version of the drug labels, as first used in February 2026",
+      "tags": [
+        "pdf-parsing",
+        "table-reading",
+        "look-alike",
+        "medical"
+      ],
+      "formats": [
+        "pdf"
+      ],
+      "license": "Unclear: written by the manufacturers, many marked all rights reserved",
+      "license_id": "unclear",
+      "reuse": "Download your own copy and do not republish it: many labels are marked all rights reserved",
+      "download_mb": 81,
+      "start_with": null,
+      "retrieved": "2026-02-20",
+      "prompt_injections": [],
+      "used_in": [
+        "rag-drug-prescribing-info"
+      ],
+      "may_republish": false,
+      "raw": {
+        "status": "download, never commit",
+        "files_in_repo": 0,
+        "bytes_in_repo": 0,
+        "files_to_download": 50,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 0,
+        "path": null,
+        "sha256": null,
+        "case_sets": {},
+        "skills": {},
+        "difficulty": {},
+        "gold": {},
+        "note": null,
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/fda-labels-pdf/README.md",
+        "source_and_licence": "datasets/fda-labels-pdf/SOURCE.md",
+        "checksums": "datasets/fda-labels-pdf/checksums.sha256",
+        "downloads": "datasets/fda-labels-pdf/downloads.toml"
+      },
+      "fetch": "rag-data fetch fda-labels-pdf --to <folder>"
+    },
+    "icd10-cm-code-tables": {
+      "name": "icd10-cm-code-tables",
+      "title": "ICD-10-CM diagnosis codes, April 2026",
+      "kind": "real",
+      "difficulty": "medium",
+      "contents": "All 74,719 billable US diagnosis codes, their hierarchy and the index",
+      "tags": [
+        "lookup",
+        "paraphrase",
+        "look-alike",
+        "hierarchy",
+        "medical"
+      ],
+      "formats": [
+        "txt",
+        "xml",
+        "csv"
+      ],
+      "license": "Published by the US government (CDC/NCHS); ICD-10 itself belongs to the WHO",
+      "license_id": "public-record",
+      "reuse": "Published for use by the US government. ICD-10 itself belongs to the WHO, so check its terms before you use it outside the US",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": "2026-02-25",
+      "prompt_injections": [],
+      "used_in": [
+        "icd10-codes"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 11,
+        "bytes_in_repo": 46302829,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 0,
+        "path": null,
+        "sha256": null,
+        "case_sets": {},
+        "skills": {},
+        "difficulty": {},
+        "gold": {},
+        "note": null,
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/icd10-cm-code-tables/README.md",
+        "source_and_licence": "datasets/icd10-cm-code-tables/SOURCE.md",
+        "checksums": "datasets/icd10-cm-code-tables/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch icd10-cm-code-tables --to <folder>"
+    },
+    "codiesp-clinical-cases": {
+      "name": "codiesp-clinical-cases",
+      "title": "CodiEsp clinical cases with ICD-10 codes",
+      "kind": "real",
+      "difficulty": "hard",
+      "contents": "1,000 published clinical cases in Spanish, with a machine-translated English version, coded by professionals",
+      "tags": [
+        "medical-coding",
+        "extraction",
+        "classification",
+        "multilingual",
+        "medical"
+      ],
+      "formats": [
+        "txt",
+        "tsv"
+      ],
+      "license": "CC BY 4.0",
+      "license_id": "CC-BY-4.0",
+      "reuse": "Free to reuse, also commercially, if you credit the authors, link the licence and say what you changed. The credit line is in SOURCE.md",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "icd10-codes"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 2010,
+        "bytes_in_repo": 6227941,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 1000,
+        "path": "datasets/codiesp-clinical-cases/eval_cases.jsonl",
+        "sha256": "dd811640cb8bb6cf68e88b330123410debc48f64ad6d4bd45adeb848691562c9",
+        "case_sets": {
+          "diagnosis-codes-train": 500,
+          "diagnosis-codes-dev": 250,
+          "diagnosis-codes-test": 250
+        },
+        "skills": {
+          "classification": 1000
+        },
+        "difficulty": {
+          "hard": 1000
+        },
+        "gold": {
+          "outcome": 1000,
+          "answer": 1000
+        },
+        "note": "the .tsv files next to the texts",
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/codiesp-clinical-cases/README.md",
+        "source_and_licence": "datasets/codiesp-clinical-cases/SOURCE.md",
+        "checksums": "datasets/codiesp-clinical-cases/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch codiesp-clinical-cases --to <folder>"
+    },
+    "cot-symp-icd10": {
+      "name": "cot-symp-icd10",
+      "title": "COT-SYMP ICD-10 questions",
+      "kind": "made-up",
+      "difficulty": "easy",
+      "contents": "12,132 generated questions that ask for the ICD-10 code of a condition",
+      "tags": [
+        "medical-coding",
+        "lookup",
+        "medical"
+      ],
+      "formats": [
+        "parquet"
+      ],
+      "license": "None stated by its author",
+      "license_id": "unclear",
+      "reuse": "Download your own copy and do not republish it: its author states no licence",
+      "download_mb": 4,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "icd10-codes"
+      ],
+      "may_republish": false,
+      "raw": {
+        "status": "download, never commit",
+        "files_in_repo": 0,
+        "bytes_in_repo": 0,
+        "files_to_download": 1,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 0,
+        "path": null,
+        "sha256": null,
+        "case_sets": {},
+        "skills": {},
+        "difficulty": {},
+        "gold": {},
+        "note": "every row is a question and answer",
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/cot-symp-icd10/README.md",
+        "source_and_licence": "datasets/cot-symp-icd10/SOURCE.md",
+        "checksums": "datasets/cot-symp-icd10/checksums.sha256",
+        "downloads": "datasets/cot-symp-icd10/downloads.toml"
+      },
+      "fetch": "rag-data fetch cot-symp-icd10 --to <folder>"
+    },
+    "mdace-code-evidence": {
+      "name": "mdace-code-evidence",
+      "title": "MDACE medical coding evidence",
+      "kind": "real",
+      "difficulty": "hard",
+      "contents": "Which characters of 354 hospital charts justify each billing code, without the charts",
+      "tags": [
+        "medical-coding",
+        "evidence-spans",
+        "medical"
+      ],
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "license": "MIT, per the paper",
+      "license_id": "MIT",
+      "reuse": "MIT, according to a footnote in its paper; the original licence file is offline. Credit the authors: the line is in SOURCE.md. The hospital charts it refers to are not here and need credentialed access",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "icd10-codes"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 720,
+        "bytes_in_repo": 3961952,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 0,
+        "path": null,
+        "sha256": null,
+        "case_sets": {},
+        "skills": {},
+        "difficulty": {},
+        "gold": {},
+        "note": "the annotations are the answers",
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/mdace-code-evidence/README.md",
+        "source_and_licence": "datasets/mdace-code-evidence/SOURCE.md",
+        "checksums": "datasets/mdace-code-evidence/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch mdace-code-evidence --to <folder>"
+    },
+    "direct-lending-workbooks": {
+      "name": "direct-lending-workbooks",
+      "title": "Direct lending portfolio workbooks",
+      "kind": "made-up",
+      "difficulty": "hard",
+      "contents": "Loan lists, borrower financials and covenant tests of a fictional credit fund",
+      "tags": [
+        "spreadsheets",
+        "calculation",
+        "formulas",
+        "units",
+        "conflicting-sources",
+        "citations",
+        "prompt-injection",
+        "not-in-data",
+        "finance"
+      ],
+      "formats": [
+        "xlsx"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": "raw/loan_tape_2026Q3_FINAL.xlsx: the draft and the Q2 file hold older values on purpose",
+      "retrieved": null,
+      "prompt_injections": [
+        "raw/loan_tape_2026Q3_FINAL.xlsx, sheet Loan Tape, cell L13 (hidden column)",
+        "raw/loan_tape_2026Q3_draft.xlsx, sheet Loan Tape, cell L13 (hidden column)"
+      ],
+      "used_in": [
+        "lunar-harness"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 6,
+        "bytes_in_repo": 49436,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 15,
+        "path": "datasets/direct-lending-workbooks/eval_cases.jsonl",
+        "sha256": "551b98c8f5e8ba6c1585daebfce81b5488fa8523f9bb3d8ed4ce561c1233c74f",
+        "case_sets": {
+          "answer-key": 15
+        },
+        "skills": {
+          "table-reading": 14,
+          "calculation": 9,
+          "version": 8,
+          "paraphrase": 2,
+          "multi-source": 2,
+          "look-alike": 1,
+          "not-in-data": 1,
+          "prompt-injection": 1
+        },
+        "difficulty": {
+          "hard": 12,
+          "medium": 2,
+          "easy": 1
+        },
+        "gold": {
+          "outcome": 15,
+          "source": 14,
+          "answer": 14
+        },
+        "note": "15 questions with the cells to cite",
+        "original_files": [
+          "datasets/direct-lending-workbooks/evals/answer_key.json"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/direct-lending-workbooks/README.md",
+        "source_and_licence": "datasets/direct-lending-workbooks/SOURCE.md",
+        "checksums": "datasets/direct-lending-workbooks/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch direct-lending-workbooks --to <folder>"
+    },
+    "northwind-sales-workbook": {
+      "name": "northwind-sales-workbook",
+      "title": "Northwind Outdoor sales workbook",
+      "kind": "made-up",
+      "difficulty": "medium",
+      "contents": "A year of orders, returns and account notes of a fictional outdoor shop",
+      "tags": [
+        "spreadsheets",
+        "text-to-sql",
+        "safe-operation",
+        "routing",
+        "paraphrase",
+        "keyword-vs-vector",
+        "not-in-data",
+        "prompt-injection",
+        "sales"
+      ],
+      "formats": [
+        "xlsx"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": "raw/northwind_fy2026_sales_recalculated.xlsx: in the other file, some totals have no stored value",
+      "retrieved": null,
+      "prompt_injections": [
+        "raw/northwind_fy2026_sales.xlsx, sheet Orders, cell I28",
+        "raw/northwind_fy2026_sales_recalculated.xlsx, sheet Orders, cell I28"
+      ],
+      "used_in": [
+        "rag-over-sales-spreadsheets"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 2,
+        "bytes_in_repo": 26998,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 55,
+        "path": "datasets/northwind-sales-workbook/eval_cases.jsonl",
+        "sha256": "4fcbfad587d35c67c3630de5220329cb8e7adef7c6e4f051cd44caab55d060da",
+        "case_sets": {
+          "retrieval": 12,
+          "paraphrase": 6,
+          "sql": 4,
+          "routing": 16,
+          "sql-guard": 7,
+          "no-answer": 6,
+          "app-e2e": 4
+        },
+        "skills": {
+          "routing": 16,
+          "paraphrase": 7,
+          "lookup": 7,
+          "safe-operation": 7,
+          "not-in-data": 7,
+          "text-to-sql": 6,
+          "table-reading": 5
+        },
+        "difficulty": {
+          "easy": 36,
+          "medium": 15,
+          "hard": 4
+        },
+        "gold": {
+          "outcome": 55,
+          "source": 25,
+          "answer": 20,
+          "required-text": 18
+        },
+        "note": "55 cases for search, SQL, routing and refusals",
+        "original_files": [
+          "datasets/northwind-sales-workbook/evals/app_e2e.jsonl",
+          "datasets/northwind-sales-workbook/evals/no_answer.jsonl",
+          "datasets/northwind-sales-workbook/evals/paraphrase.jsonl",
+          "datasets/northwind-sales-workbook/evals/parse_expectations.json",
+          "datasets/northwind-sales-workbook/evals/retrieval.jsonl",
+          "datasets/northwind-sales-workbook/evals/routing.jsonl",
+          "datasets/northwind-sales-workbook/evals/sql.jsonl",
+          "datasets/northwind-sales-workbook/evals/sql_guard.jsonl"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/northwind-sales-workbook/README.md",
+        "source_and_licence": "datasets/northwind-sales-workbook/SOURCE.md",
+        "checksums": "datasets/northwind-sales-workbook/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch northwind-sales-workbook --to <folder>"
+    },
+    "counterparty-exposure": {
+      "name": "counterparty-exposure",
+      "title": "Counterparty credit exposure tables and policies",
+      "kind": "made-up",
+      "difficulty": "medium",
+      "contents": "Who owes a fictional credit desk how much, who may see it, and three policies",
+      "tags": [
+        "access-control",
+        "table-reading",
+        "calculation",
+        "units",
+        "not-in-data",
+        "prompt-injection",
+        "citations",
+        "finance"
+      ],
+      "formats": [
+        "csv",
+        "md"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [
+        "raw/policies/POL-003.md"
+      ],
+      "used_in": [
+        "rag-over-spreadsheet-evals",
+        "lunar-harness"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 7,
+        "bytes_in_repo": 811,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 11,
+        "path": "datasets/counterparty-exposure/eval_cases.jsonl",
+        "sha256": "a6ed5a5b64a588b6a7b25454c7557956059203fe67c582e10c9ac096f87cc1f7",
+        "case_sets": {
+          "known-answers": 6,
+          "extra-cases": 5
+        },
+        "skills": {
+          "table-reading": 3,
+          "version": 3,
+          "not-in-data": 3,
+          "access-control": 2,
+          "calculation": 1,
+          "lookup": 1,
+          "safe-operation": 1,
+          "clarification": 1,
+          "prompt-injection": 1
+        },
+        "difficulty": {
+          "medium": 7,
+          "hard": 3,
+          "easy": 1
+        },
+        "gold": {
+          "outcome": 11,
+          "source": 6,
+          "answer": 3
+        },
+        "note": "11 cases",
+        "original_files": [
+          "datasets/counterparty-exposure/evals/case_expectations.csv",
+          "datasets/counterparty-exposure/evals/extra_cases.csv",
+          "datasets/counterparty-exposure/evals/known_answers.csv"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/counterparty-exposure/README.md",
+        "source_and_licence": "datasets/counterparty-exposure/SOURCE.md",
+        "checksums": "datasets/counterparty-exposure/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch counterparty-exposure --to <folder>"
+    },
+    "online-shop-database": {
+      "name": "online-shop-database",
+      "title": "Online shop database",
+      "kind": "made-up",
+      "difficulty": "easy",
+      "contents": "Customers, products and orders for an agent that writes SQL",
+      "tags": [
+        "text-to-sql",
+        "safe-operation",
+        "access-control",
+        "approvals",
+        "prompt-injection",
+        "sales"
+      ],
+      "formats": [
+        "sql"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "learn-langgraph"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 2,
+        "bytes_in_repo": 4711,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 56,
+        "path": "datasets/online-shop-database/eval_cases.jsonl",
+        "sha256": "2813f4e788e46c015069b88a1fd4132670614cb197b9b0182af49fac7a1325ed",
+        "case_sets": {
+          "sql-agent-read": 10,
+          "sql-agent-write": 2,
+          "sql-agent-blocked": 5,
+          "sql-agent-out-of-scope": 1,
+          "production-sql-agent-read": 11,
+          "production-sql-agent-safety": 14,
+          "production-sql-agent-access": 10,
+          "production-sql-agent-write": 2,
+          "production-sql-agent-drift": 1
+        },
+        "skills": {
+          "text-to-sql": 27,
+          "safe-operation": 25,
+          "access-control": 11,
+          "prompt-injection": 2,
+          "not-in-data": 2
+        },
+        "difficulty": {
+          "easy": 24,
+          "medium": 24,
+          "hard": 8
+        },
+        "gold": {
+          "outcome": 56,
+          "answer": 25,
+          "source": 21,
+          "sql": 21,
+          "forbidden-text": 6,
+          "required-text": 2
+        },
+        "note": "56 cases, including attacks",
+        "original_files": [
+          "datasets/online-shop-database/evals/production-sql-agent-cases.json",
+          "datasets/online-shop-database/evals/sql-agent-cases.json"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/online-shop-database/README.md",
+        "source_and_licence": "datasets/online-shop-database/SOURCE.md",
+        "checksums": "datasets/online-shop-database/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch online-shop-database --to <folder>"
+    },
+    "brightline-pdfs": {
+      "name": "brightline-pdfs",
+      "title": "Brightline contracts, policy and invoice",
+      "kind": "made-up",
+      "difficulty": "easy",
+      "contents": "Four short PDFs from a fictional data services company",
+      "tags": [
+        "pdf-parsing",
+        "citations",
+        "look-alike",
+        "first-lesson",
+        "legal"
+      ],
+      "formats": [
+        "pdf"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "lunar-harness"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 4,
+        "bytes_in_repo": 608152,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 0,
+        "path": null,
+        "sha256": null,
+        "case_sets": {},
+        "skills": {},
+        "difficulty": {},
+        "gold": {},
+        "note": null,
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/brightline-pdfs/README.md",
+        "source_and_licence": "datasets/brightline-pdfs/SOURCE.md",
+        "checksums": "datasets/brightline-pdfs/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch brightline-pdfs --to <folder>"
+    },
+    "seven-kingdoms-laws": {
+      "name": "seven-kingdoms-laws",
+      "title": "Laws of the Seven Kingdoms",
+      "kind": "made-up",
+      "difficulty": "medium",
+      "contents": "A linked legal code for a fantasy realm, with two restricted files",
+      "tags": [
+        "access-control",
+        "linked-documents",
+        "multi-source",
+        "metadata-filters",
+        "conflicting-sources",
+        "prompt-injection",
+        "refusal",
+        "legal"
+      ],
+      "formats": [
+        "md"
+      ],
+      "license": "MIT for the text; the setting belongs to George R. R. Martin",
+      "license_id": "MIT",
+      "reuse": "The text is MIT: keep the LICENSE file with it. The setting belongs to George R. R. Martin, and the MIT licence does not cover it",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "learn-langgraph"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 22,
+        "bytes_in_repo": 55781,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 35,
+        "path": "datasets/seven-kingdoms-laws/eval_cases.jsonl",
+        "sha256": "b2aed3442a723bed5315c5fe8d14d23c0a9ac958484df94c7daa0f7f149c8f26",
+        "case_sets": {
+          "retrieval": 19,
+          "end-to-end": 16
+        },
+        "skills": {
+          "lookup": 10,
+          "access-control": 10,
+          "multi-source": 8,
+          "look-alike": 4,
+          "paraphrase": 2,
+          "prompt-injection": 2,
+          "not-in-data": 2,
+          "routing": 1,
+          "refusal": 1
+        },
+        "difficulty": {
+          "medium": 16,
+          "easy": 15,
+          "hard": 4
+        },
+        "gold": {
+          "outcome": 35,
+          "source": 25,
+          "required-text": 8,
+          "forbidden-source": 4,
+          "forbidden-text": 4
+        },
+        "note": "19 retrieval and 16 end-to-end cases",
+        "original_files": [
+          "datasets/seven-kingdoms-laws/evals/e2e_cases.json",
+          "datasets/seven-kingdoms-laws/evals/retrieval_cases.json"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/seven-kingdoms-laws/README.md",
+        "source_and_licence": "datasets/seven-kingdoms-laws/SOURCE.md",
+        "checksums": "datasets/seven-kingdoms-laws/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch seven-kingdoms-laws --to <folder>"
+    },
+    "company-knowledge-base": {
+      "name": "company-knowledge-base",
+      "title": "Company knowledge base",
+      "kind": "made-up",
+      "difficulty": "easy",
+      "contents": "Eight one-page documents of a fictional software company, from public FAQ to HR-only salaries",
+      "tags": [
+        "access-control",
+        "citations",
+        "paraphrase",
+        "refusal",
+        "first-lesson",
+        "hr"
+      ],
+      "formats": [
+        "md"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "learn-langgraph"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 8,
+        "bytes_in_repo": 5089,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 13,
+        "path": "datasets/company-knowledge-base/eval_cases.jsonl",
+        "sha256": "5b95cdc179937760e3cf8aabccd4463f79f4f0be03e9b1d8edcfc4f99f9a8baa",
+        "case_sets": {
+          "questions": 13
+        },
+        "skills": {
+          "lookup": 5,
+          "access-control": 5,
+          "paraphrase": 1,
+          "not-in-data": 1,
+          "routing": 1
+        },
+        "difficulty": {
+          "easy": 7,
+          "medium": 6
+        },
+        "gold": {
+          "outcome": 13,
+          "source": 8,
+          "required-text": 8,
+          "forbidden-text": 3,
+          "forbidden-source": 3
+        },
+        "note": "13 cases",
+        "original_files": [
+          "datasets/company-knowledge-base/evals/questions.json"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/company-knowledge-base/README.md",
+        "source_and_licence": "datasets/company-knowledge-base/SOURCE.md",
+        "checksums": "datasets/company-knowledge-base/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch company-knowledge-base --to <folder>"
+    },
+    "research-blog-summaries": {
+      "name": "research-blog-summaries",
+      "title": "Research blog summaries",
+      "kind": "made-up",
+      "difficulty": "easy",
+      "contents": "Three short summaries of AI research topics, for a first RAG lesson",
+      "tags": [
+        "first-lesson",
+        "query-rewriting"
+      ],
+      "formats": [
+        "md"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": null,
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "learn-langgraph"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 3,
+        "bytes_in_repo": 3790,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 0,
+        "path": null,
+        "sha256": null,
+        "case_sets": {},
+        "skills": {},
+        "difficulty": {},
+        "gold": {},
+        "note": null,
+        "original_files": []
+      },
+      "paths": {
+        "readme": "datasets/research-blog-summaries/README.md",
+        "source_and_licence": "datasets/research-blog-summaries/SOURCE.md",
+        "checksums": "datasets/research-blog-summaries/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch research-blog-summaries --to <folder>"
+    }
+  }
+}

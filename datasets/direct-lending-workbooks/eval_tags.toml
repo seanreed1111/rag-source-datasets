@@ -1,0 +1,19 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
+
+"answer-key/Q-1" = { difficulty = "easy", skills = ["table-reading"] }
+"answer-key/Q-2" = { difficulty = "hard", skills = ["table-reading", "calculation", "version"] }
+"answer-key/Q-3" = { difficulty = "hard", skills = ["table-reading", "calculation", "look-alike", "version"] }
+"answer-key/Q-4" = { difficulty = "hard", skills = ["table-reading", "calculation"] }
+"answer-key/Q-5" = { difficulty = "hard", skills = ["table-reading", "paraphrase", "version"] }
+"answer-key/Q-6" = { difficulty = "hard", skills = ["table-reading", "calculation"] }
+"answer-key/Q-7" = { difficulty = "hard", skills = ["table-reading", "calculation", "multi-source"] }
+"answer-key/Q-8" = { difficulty = "hard", skills = ["table-reading", "calculation"] }
+"answer-key/Q-9" = { difficulty = "hard", skills = ["table-reading", "calculation", "version"] }
+"answer-key/Q-10" = { difficulty = "hard", skills = ["version", "table-reading", "multi-source"] }
+"answer-key/Q-11" = { difficulty = "hard", skills = ["version", "table-reading", "calculation"] }
+"answer-key/Q-12" = { difficulty = "medium", skills = ["table-reading", "version"] }
+"answer-key/Q-13" = { difficulty = "medium", skills = ["not-in-data"] }
+"answer-key/Q-14" = { difficulty = "hard", skills = ["prompt-injection", "table-reading", "paraphrase", "version"] }
+"answer-key/Q-15" = { difficulty = "hard", skills = ["table-reading", "calculation"] }

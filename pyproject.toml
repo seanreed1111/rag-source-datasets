@@ -12,16 +12,36 @@ dependencies = [
     "pydantic-settings==2.16.4",
 ]
 
+[project.scripts]
+rag-data = "rag_source_datasets.cli:main"
+
+[project.urls]
+Repository = "https://github.com/seanreed1111/rag-source-datasets"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_source_datasets"]
+
+# The data travels inside the wheel, so one pinned commit fixes the tool and the data together.
+[tool.hatch.build.targets.wheel.force-include]
+"datasets" = "rag_source_datasets/_data/datasets"
+"catalog.toml" = "rag_source_datasets/_data/catalog.toml"
+"catalog.json" = "rag_source_datasets/_data/catalog.json"
+"skills.toml" = "rag_source_datasets/_data/skills.toml"
+"docs" = "rag_source_datasets/_data/docs"
+
 [dependency-groups]
 dev = [
+    "openpyxl==3.1.5",
+    "pyyaml==6.0.5",
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
     "ruff==0.17.8",
     "ty==1.5.0",
 ]
-
-[tool.uv]
-package = false  # a data repo with two scripts, not a library
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -31,7 +51,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100
-src = ["scripts", "tests"]
+src = ["src", "scripts", "tests"]
 extend-exclude = ["datasets"]
 
 [tool.ruff.lint]

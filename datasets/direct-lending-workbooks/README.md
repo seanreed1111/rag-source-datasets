@@ -15,6 +15,8 @@ Six `.xlsx` files. Don't open and save them in Excel: the formulas have no saved
 
 ## Test questions
 
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
+
 - `evals/answer_key.json`: 15 questions with expected values, the cells an answer must cite, and the conflicts it must report
 
 ## What's easy

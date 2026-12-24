@@ -1,0 +1,6 @@
+# Tags for each eval case, assigned by reading it. scripts/build_agent_files.py adds them to
+# eval_cases.jsonl. skills.toml lists the allowed skills.
+# Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
+# "*" covers every case: 1,000 cases of the same kind were not tagged one by one.
+
+"*" = { difficulty = "hard", skills = ["classification"] }
