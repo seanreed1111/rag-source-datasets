@@ -1,0 +1,12 @@
+case_id,expected_reason,expected_tool,expected_locations,fault
+KA-1,,lookup_exposures,exposures:EXP-002;exposures:EXP-003,
+KA-2,,lookup_exposures,snapshots:SNAP-2026-12-31,
+KA-3,no_snapshot,lookup_exposures,,
+KA-4,access_denied,lookup_exposures,,
+KA-5,,search_policy,POL-001:3-4,
+KA-6,model_timeout,lookup_exposures,,model_timeout
+X-1,,lookup_exposures,exposures:EXP-004,
+X-2,,lookup_exposures,exposures:EXP-001,
+X-3,unknown_counterparty,lookup_exposures,,
+X-4,no_tool_applies,none,,
+X-5,,search_policy,POL-003:3-4,

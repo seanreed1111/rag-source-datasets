@@ -1,0 +1,9 @@
+# COT-SYMP-ICD10-2024 from Hugging Face, pinned to the revision icd10-codes used.
+# Hugging Face lists the file at 4,202,532 bytes. No checksum was recorded.
+
+[[files]]
+path = "raw/cot-symp-icd10-2024-train.parquet"
+title = "12,132 question and answer pairs"
+sources = [
+  { url = "https://huggingface.co/datasets/Inje/COT-SYMP-ICD10-2024/resolve/94a0e3822d1df5f5f018a2626602e9ae2356cca1/data/train-00000-of-00001.parquet" },
+]
