@@ -15,9 +15,8 @@ from collections import Counter
 from collections.abc import Collection, Iterator
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from eval_adapters import ADAPTERS, Difficulty, EvalCase, Outcome
+from rag_source_datasets.catalog import load_downloads
 
 NEW_CASES_FILE = "evals/cases.jsonl"
 TAGS_FILE = "eval_tags.toml"
@@ -32,12 +31,17 @@ class CaseProblemsError(ValueError):
 
 
 def _new_cases(folder: Path) -> Iterator[EvalCase]:
+    """Raises ValueError, whose text says what to change."""
     path = folder / NEW_CASES_FILE
     if not path.is_file():
         return
-    for line in filter(str.strip, path.read_text("utf-8").splitlines()):
+    for number, line in enumerate(path.read_text("utf-8").splitlines(), start=1):
+        if not line.strip():
+            continue
         record = json.loads(line)
-        case_id = f"{folder.name}/{record.get('case_set')}/{record.get('id')}"
+        if not (record.get("id") and record.get("case_set")):
+            raise ValueError(f'{NEW_CASES_FILE}, line {number}: give it an "id" and a "case_set"')
+        case_id = f"{folder.name}/{record['case_set']}/{record['id']}"
         record |= {"id": case_id, "dataset": folder.name, "source_file": NEW_CASES_FILE}
         yield EvalCase.model_validate(record)
 
@@ -73,7 +77,14 @@ def _where(case: EvalCase) -> str:
     )
 
 
-def problems_in(case: EvalCase, skills: Collection[str]) -> Iterator[str]:
+def _missing_files(case: EvalCase, folder: Path) -> list[str]:
+    """Named sources that are neither here nor downloadable. The part after # is not checked."""
+    downloadable = {entry.path for entry in load_downloads(folder)}
+    paths = [source.split("#")[0] for source in case.expected_sources + case.must_not_cite]
+    return [path for path in paths if path not in downloadable and not (folder / path).is_file()]
+
+
+def problems_in(case: EvalCase, skills: Collection[str], folder: Path) -> Iterator[str]:
     if not case.skills or case.difficulty is None:
         yield (
             f"{case.id} has no {'skills' if not case.skills else 'difficulty'}. Read the question, "
@@ -92,15 +103,18 @@ def problems_in(case: EvalCase, skills: Collection[str]) -> Iterator[str]:
             "expected_answer, expected_sources, expected_quote, must_contain."
         )
 
+    if missing := _missing_files(case, folder):
+        yield f"{case.id} names files that do not exist in this dataset: {', '.join(missing)}"
+
 
 def load_cases(folder: Path, skills: Collection[str]) -> tuple[list[EvalCase], list[str]]:
     """Every case of one dataset, ready to write, and what is wrong with them."""
     try:
         cases, problems = _older_cases(folder)
         cases += _new_cases(folder)
-    except (ValidationError, json.JSONDecodeError) as exc:
+    except ValueError as exc:
         return [], [f"{folder.name}: a case does not have the right shape: {exc}"]
-    problems += [problem for case in cases for problem in problems_in(case, skills)]
+    problems += [problem for case in cases for problem in problems_in(case, skills, folder)]
     twice = [name for name, times in Counter(case.id for case in cases).items() if times > 1]
     problems += [f"{name}: this id is used twice" for name in twice]
     return [case.model_copy(update={"gold": case.gold_data()}) for case in cases], problems

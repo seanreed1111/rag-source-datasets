@@ -16,6 +16,7 @@ from rag_source_datasets.catalog import (
     Dataset,
     dataset_folder,
     hash_files,
+    load_downloads,
     read_checksums,
     write_checksums,
 )
@@ -48,10 +49,10 @@ def installed_commit() -> str:
     return json.loads(record or "{}").get("vcs_info", {}).get("commit_id", UNKNOWN_COMMIT)
 
 
-def copy_committed(source: Path, target: Path, part: Part | None) -> None:
-    """Copy the files the repo holds, then check them against its checksums."""
+def copy_committed(source: Path, target: Path, part: Part | None) -> int:
+    """Copy the files the repo holds and check them against its checksums. Returns how many."""
     target.mkdir(parents=True, exist_ok=True)
-    extras = ["README.md", "SOURCE.md"]
+    extras = ["README.md", "SOURCE.md", "LICENSE"]
     extras += [DOWNLOADS_FILE] if part is not Part.EVALS else []
     extras += [EVAL_CASES_FILE] if part is not Part.RAW else []
     files = [source / name for name in extras]
@@ -63,9 +64,16 @@ def copy_committed(source: Path, target: Path, part: Part | None) -> None:
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, copy)
     copied = hash_files(target)
-    for name, digest in read_checksums(source).items():
-        if name.split("/")[0] in FOLDERS[part] and copied.get(name) != digest:
+    wanted = {*FOLDERS[part], *extras}
+    expected = {
+        name: digest
+        for name, digest in read_checksums(source).items()
+        if name.split("/")[0] in wanted
+    }
+    for name, digest in expected.items():
+        if copied.get(name) != digest:
             raise DamagedFileError(f"{target / name} does not match its recorded checksum")
+    return len(expected)
 
 
 def keep_out_of_git(target: Path) -> None:
@@ -78,13 +86,14 @@ def keep_out_of_git(target: Path) -> None:
     )
 
 
-def record(to: Path, name: str, dataset: Dataset, part: Part | None) -> None:
+def record(to: Path, name: str, dataset: Dataset, part: Part | None, missing: int) -> None:
     """Note what was fetched and from which commit, next to the datasets."""
     path = to / MANIFEST_FILE
     manifest = json.loads(path.read_text("utf-8")) if path.is_file() else {"datasets": {}}
     manifest["datasets"][name] = {
         "commit": installed_commit(),
         "part": part or "all",
+        "missing_files": missing,
         "license_id": dataset.license_id,
         "may_republish": dataset.may_republish,
     }
@@ -97,7 +106,8 @@ async def fetch_dataset(
 ) -> int:
     """Copy, download, record checksums. Returns how many downloads failed."""
     target = to / name
-    copy_committed(dataset_folder(data_root, name), target, part)
+    checked = copy_committed(dataset_folder(data_root, name), target, part)
+    print(f"{name}: {checked} files copied, all match their recorded checksums")
     if not dataset.may_republish and part is not Part.EVALS:
         keep_out_of_git(target)
     failures = 0
@@ -106,7 +116,9 @@ async def fetch_dataset(
             failures = await download_missing(target, fetcher)
     finally:  # what did arrive is recorded, even if a download needs a contact first
         write_checksums(target, hash_files(target))
-        record(to, name, dataset, part)
+        wanted = load_downloads(target) if part is not Part.EVALS else ()
+        missing = sum(not (target / entry.path).is_file() for entry in wanted)
+        record(to, name, dataset, part, missing)
     return failures
 
 

@@ -149,12 +149,10 @@ def sha256_of(data: bytes) -> str:
 
 def hash_files(folder: Path, *, skip: frozenset[str] = frozenset()) -> dict[str, str]:
     """Checksum of every data file, keyed by its path inside the dataset folder."""
-    files = (
-        path
-        for part in CHECKSUMMED_FOLDERS
-        for path in (folder / part).rglob("*")
-        if path.is_file() and path.name not in NOT_DATA
-    )
+    candidates = [folder / EVAL_CASES_FILE]
+    for part in CHECKSUMMED_FOLDERS:
+        candidates += (folder / part).rglob("*")
+    files = [path for path in candidates if path.is_file() and path.name not in NOT_DATA]
     hashes = {path.relative_to(folder).as_posix(): path for path in files}
     return {name: sha256_of(hashes[name].read_bytes()) for name in sorted(hashes.keys() - skip)}
 

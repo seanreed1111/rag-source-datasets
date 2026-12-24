@@ -10,7 +10,7 @@ A fictional legal code for Westeros, the setting of *A Song of Ice and Fire*: cr
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
 
 - `evals/retrieval_cases.json`: 19 questions with the articles that should come back
 - `evals/e2e_cases.json`: 16 full questions, including who is asking and one attack

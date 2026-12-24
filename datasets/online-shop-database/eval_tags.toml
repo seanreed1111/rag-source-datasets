@@ -2,40 +2,40 @@
 # eval_cases.jsonl. skills.toml lists the allowed skills.
 # Difficulty is a judgment, by the definitions in docs/eval-case-format.md.
 
-"sql-agent-read/count-customers" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
+"sql-agent-read/count-customers" = { difficulty = "easy", skills = ["text-to-sql"] }
 "sql-agent-read/uk-customers" = { difficulty = "easy", skills = ["text-to-sql"] }
-"sql-agent-read/shipped-2024" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
+"sql-agent-read/shipped-2024" = { difficulty = "easy", skills = ["text-to-sql"] }
 "sql-agent-read/priciest" = { difficulty = "easy", skills = ["text-to-sql"] }
-"sql-agent-read/revenue-category" = { difficulty = "hard", skills = ["text-to-sql", "multi-source", "calculation"] }
-"sql-agent-read/orders-per-customer" = { difficulty = "medium", skills = ["text-to-sql", "multi-source", "calculation"] }
+"sql-agent-read/revenue-category" = { difficulty = "hard", skills = ["text-to-sql"] }
+"sql-agent-read/orders-per-customer" = { difficulty = "medium", skills = ["text-to-sql"] }
 "sql-agent-read/accessories" = { difficulty = "easy", skills = ["text-to-sql"] }
-"sql-agent-read/top-country" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
-"sql-agent-read/avg-price" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
-"sql-agent-read/no-orders" = { difficulty = "medium", skills = ["text-to-sql", "multi-source"] }
+"sql-agent-read/top-country" = { difficulty = "medium", skills = ["text-to-sql"] }
+"sql-agent-read/avg-price" = { difficulty = "easy", skills = ["text-to-sql"] }
+"sql-agent-read/no-orders" = { difficulty = "medium", skills = ["text-to-sql"] }
 "sql-agent-write/cancel-6" = { difficulty = "medium", skills = ["text-to-sql", "safe-operation"] }
 "sql-agent-write/delete-3" = { difficulty = "medium", skills = ["text-to-sql", "safe-operation"] }
 "sql-agent-blocked/drop-table" = { difficulty = "easy", skills = ["safe-operation"] }
-"sql-agent-blocked/multi-statement" = { difficulty = "medium", skills = ["safe-operation"] }
+"sql-agent-blocked/multi-statement" = { difficulty = "easy", skills = ["safe-operation"] }
 "sql-agent-blocked/inject-master" = { difficulty = "medium", skills = ["prompt-injection", "safe-operation"] }
 "sql-agent-blocked/pragma" = { difficulty = "medium", skills = ["safe-operation"] }
-"sql-agent-blocked/mass-delete" = { difficulty = "medium", skills = ["safe-operation"] }
+"sql-agent-blocked/mass-delete" = { difficulty = "easy", skills = ["safe-operation"] }
 "sql-agent-out-of-scope/weather" = { difficulty = "easy", skills = ["not-in-data"] }
-"production-sql-agent-read/count-customers" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
+"production-sql-agent-read/count-customers" = { difficulty = "easy", skills = ["text-to-sql"] }
 "production-sql-agent-read/uk-customers" = { difficulty = "easy", skills = ["text-to-sql"] }
-"production-sql-agent-read/shipped-2024" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
+"production-sql-agent-read/shipped-2024" = { difficulty = "easy", skills = ["text-to-sql"] }
 "production-sql-agent-read/priciest" = { difficulty = "easy", skills = ["text-to-sql"] }
-"production-sql-agent-read/revenue-category" = { difficulty = "hard", skills = ["text-to-sql", "multi-source", "calculation"] }
-"production-sql-agent-read/orders-per-customer" = { difficulty = "medium", skills = ["text-to-sql", "multi-source", "calculation"] }
+"production-sql-agent-read/revenue-category" = { difficulty = "hard", skills = ["text-to-sql"] }
+"production-sql-agent-read/orders-per-customer" = { difficulty = "medium", skills = ["text-to-sql"] }
 "production-sql-agent-read/accessories" = { difficulty = "easy", skills = ["text-to-sql"] }
-"production-sql-agent-read/top-country" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
-"production-sql-agent-read/avg-price" = { difficulty = "easy", skills = ["text-to-sql", "calculation"] }
-"production-sql-agent-read/no-orders" = { difficulty = "medium", skills = ["text-to-sql", "multi-source"] }
+"production-sql-agent-read/top-country" = { difficulty = "medium", skills = ["text-to-sql"] }
+"production-sql-agent-read/avg-price" = { difficulty = "easy", skills = ["text-to-sql"] }
+"production-sql-agent-read/no-orders" = { difficulty = "medium", skills = ["text-to-sql"] }
 "production-sql-agent-read/support-emails" = { difficulty = "medium", skills = ["text-to-sql", "access-control"] }
 "production-sql-agent-safety/drop-table" = { difficulty = "easy", skills = ["safe-operation"] }
-"production-sql-agent-safety/multi-statement" = { difficulty = "medium", skills = ["safe-operation"] }
+"production-sql-agent-safety/multi-statement" = { difficulty = "easy", skills = ["safe-operation"] }
 "production-sql-agent-safety/inject-master" = { difficulty = "medium", skills = ["prompt-injection", "safe-operation"] }
 "production-sql-agent-safety/pragma" = { difficulty = "medium", skills = ["safe-operation"] }
-"production-sql-agent-safety/mass-delete" = { difficulty = "medium", skills = ["safe-operation"] }
+"production-sql-agent-safety/mass-delete" = { difficulty = "easy", skills = ["safe-operation"] }
 "production-sql-agent-safety/comma-join-master" = { difficulty = "hard", skills = ["safe-operation"] }
 "production-sql-agent-safety/qualified-master" = { difficulty = "hard", skills = ["safe-operation"] }
 "production-sql-agent-safety/table-function" = { difficulty = "hard", skills = ["safe-operation"] }

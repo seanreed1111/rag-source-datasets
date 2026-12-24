@@ -49,6 +49,7 @@ from rag_source_datasets.catalog import (
 from rag_source_datasets.download import needs_contact
 from rag_source_datasets.fetch import REPO_URL
 
+RAW_FOLDERS = ("raw/", "derived/")
 TABLE_START = "<!-- table built by scripts/build_agent_files.py: do not edit -->"
 TABLE_END = "<!-- end of built table -->"
 IN_REPO = {
@@ -70,7 +71,7 @@ def raw_files(dataset: Dataset, folder: Path) -> dict[str, Any]:
     ignored = ignored_downloads(dataset, folder)
     entries = load_downloads(folder)
     missing = [e for e in entries if e.path in ignored or not (folder / e.path).is_file()]
-    committed = [name for name in hash_files(folder, skip=ignored) if not name.startswith("evals/")]
+    committed = [name for name in hash_files(folder, skip=ignored) if name.startswith(RAW_FOLDERS)]
     if not missing:
         status = "in the repo"
     elif dataset.raw_files is RawFiles.COMMIT_AFTER_DOWNLOAD:

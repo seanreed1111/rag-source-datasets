@@ -14,7 +14,7 @@ Four CSV files, and three Markdown policies in `policies/`.
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
 
 - `evals/known_answers.csv`: 6 cases worked out by hand
 - `evals/extra_cases.csv`: 5 more

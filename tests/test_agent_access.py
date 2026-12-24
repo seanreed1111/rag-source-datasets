@@ -83,12 +83,17 @@ async def test_fetch_copies_one_part_and_records_where_it_came_from(tmp_path: Pa
     assert "evals/retrieval.jsonl" in read_checksums(tmp_path / name)
     manifest = json.loads((tmp_path / "rag-data.json").read_text())
     assert manifest["datasets"][name]["may_republish"] is True
+    assert "eval_cases.jsonl" in read_checksums(tmp_path / name)
+    assert (tmp_path / name / "LICENSE").is_file()
 
 
 async def test_files_that_may_not_be_republished_stay_out_of_git(tmp_path: Path):
     name = "fda-labels-pdf"
     await fetch_dataset(name, CATALOG.datasets[name], DATA_ROOT, tmp_path, None, NoNetwork())
     assert (tmp_path / name / "raw/.gitignore").read_text().splitlines()[-1] == "*"
+    here = len(list((tmp_path / name / "raw").glob("*.pdf")))
+    manifest = json.loads((tmp_path / "rag-data.json").read_text())
+    assert manifest["datasets"][name]["missing_files"] == 50 - here
 
 
 def test_a_damaged_copy_is_noticed(tmp_path: Path):
@@ -171,6 +176,8 @@ GOOD_QUESTION = {
         ({"difficulty": None}, "has no difficulty.*easy, medium, hard"),
         ({"skills": ["maths"]}, "unknown skill, 'maths'.*add it to skills.toml"),
         ({"expected_answer": None}, "nothing to check it with.*expected_sources"),
+        ({"id": None}, 'line 1: give it an "id" and a "case_set"'),
+        ({"expected_sources": ["raw/nope.md#top"]}, "files that do not exist.*raw/nope.md"),
         ({"expected_outcomes": []}, "does not have the right shape.*expected_outcomes"),
         ({"dificulty": "hard"}, "does not have the right shape.*dificulty"),
     ],

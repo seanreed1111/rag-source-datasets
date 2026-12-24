@@ -36,7 +36,7 @@ If a label has changed since, the script fetches the pinned version from the arc
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
 
 - `evals/retrieval-cases.yaml`: 46 questions with the label and section that should come back
 - `evals/answer-cases.yaml`: 31 questions, 20 of which must be refused

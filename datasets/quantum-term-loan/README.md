@@ -36,13 +36,13 @@ git commit -m "Add the Quantum filings"
 git push -u origin add-quantum-filings
 ```
 
-Without an editor, skip the two `.env` lines and pass the contact to the download command: `--sec_contact "Your Name you@example.com"`.
+Without an editor, skip the two `.env` lines and pass the contact to the download command (this script spells the option with an underscore): `--sec_contact "Your Name you@example.com"`.
 
 If a file fails, run the download line again: finished files are skipped. If it prints "check by hand", open that file and make sure it is the document its name says.
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
 
 - `evals/questions.jsonl`: 36 questions: 13 easy, 8 medium, 15 hard, with the answer, section and verbatim quote
 - `evals/quantum-eval-questions-with-difficulty-reasons.xlsx`: the same questions with a reason for each rating, and an inventory of the filings

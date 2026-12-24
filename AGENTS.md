@@ -10,10 +10,11 @@ You need [uv](https://docs.astral.sh/uv/) and git. No clone, no setup:
 
 ```bash
 # 1. Pin the newest commit, and write it down: it fixes the tool and the data together.
-COMMIT=$(git ls-remote https://github.com/seanreed1111/rag-source-datasets refs/heads/main | cut -f1)
+COMMIT=$(git ls-remote https://github.com/seanreed1111/rag-source-datasets refs/heads/main | cut -f1)  # or one you were given
 RAG_DATA="git+https://github.com/seanreed1111/rag-source-datasets@$COMMIT"
 
-# 2. Find a dataset. Every word has to match its name, description, tags, format, difficulty or licence.
+# 2. Find a dataset. Every word has to match its name, description, tags, format, difficulty, licence
+#    or the skills its questions test. The difficulty here is the dataset's, not each question's.
 uvx --from "$RAG_DATA" rag-data list access-control
 uvx --from "$RAG_DATA" rag-data list hard xlsx MIT --json
 
@@ -24,9 +25,9 @@ uvx --from "$RAG_DATA" rag-data fetch northwind-sales-workbook --to data/rag
 uvx --from "$RAG_DATA" rag-data agents-md >> AGENTS.md
 ```
 
-The first run downloads about 20 MB and takes a few seconds. Later runs use uv's cache.
+The first run downloads about 20 MB, takes a few seconds and leaves about 170 MB in uv's cache. Later runs use that.
 
-**What `fetch` does.** It copies the files this repo holds, checks them against their recorded checksums, downloads the ones it may not hold, and writes `checksums.sha256` for what you got. `rag-data.json` next to the datasets records the commit and licence. To check the files later: `cd data/rag/<dataset> && sha256sum --check --quiet checksums.sha256`.
+**What `fetch` does.** It copies the files this repo holds, checks them against their recorded checksums, downloads the ones it may not hold, and writes `checksums.sha256` for what you got. `rag-data.json` next to the datasets records the commit, the licence and how many files are still missing. **Add the target folder to `.gitignore`** and don't edit what is in it: fetch it again when you need it. To check the files later: `cd data/rag/<dataset> && sha256sum --check --quiet checksums.sha256`.
 
 **Test cases.** Load `data/rag/<dataset>/eval_cases.jsonl`: one JSON object per line, the same fields for every dataset. [docs/eval-case-format.md](docs/eval-case-format.md) explains them.
 
@@ -37,6 +38,8 @@ uvx --from "$RAG_DATA" rag-data cases --skill table-reading --difficulty hard
 uvx --from "$RAG_DATA" rag-data cases --metric "Recall@k" --gold source --json > cases.jsonl
 uvx --from "$RAG_DATA" rag-data cases --skill access-control --count
 ```
+
+To pick a dataset for one skill, use `--count`: it shows how many such questions each one has. Many retrieval questions have no `expected_answer`, only `must_contain` and a source. `gold` says what each one has.
 
 [The skills table](docs/eval-case-format.md#skills) says what each skill means, which metrics it usually moves and where to look first when it scores low.
 
@@ -68,6 +71,8 @@ curl -fsSLO "https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/
 
 ## Change this repo
 
+Clone it, make a branch, run the checks at the end of this page, and open a pull request against `main`. Without write access, do the same from a fork.
+
 - **Never edit files under `raw/`, or original test files under `evals/`.** If a source changes, replace the whole file and say so in `SOURCE.md`.
 - **Never commit** files that Git ignores here (their owners don't clearly allow it), or any MIMIC-III chart text (it needs credentialed access).
 - **No chunks, embeddings or indexes.** They belong in the project that makes them.
@@ -81,7 +86,7 @@ curl -fsSLO "https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/
 2. Tag each one by reading it and the place that holds its answer. For each skill, ask: *could a system get this wrong only because it lacks this skill?* Usually one to three apply. [How to tag, with an example](docs/eval-case-format.md#tag-a-question).
 3. Give it gold data: the answer, its source, or both.
 4. If no skill fits, add a new one to `skills.toml` in the same pull request and point it out in the description, so that a person can decide. Don't bend a tag, and don't leave the question untagged.
-5. Run the commands below.
+5. Run the commands below, with `--update`, because the file is new or changed. Open a pull request.
 
 ### Add a dataset
 
@@ -95,8 +100,8 @@ curl -fsSLO "https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/
 
 ```bash
 uv sync
-uv run scripts/verify_datasets.py --update   # record checksums, after a deliberate change only
 uv run scripts/build_agent_files.py          # rebuild the index, llms.txt, eval cases and tables
+uv run scripts/verify_datasets.py --update   # record new checksums: only if you added or replaced data
 uv run scripts/verify_datasets.py            # catalog, layout and checksums
 uv run pytest
 uv run ruff check . && uv run ruff format --check . && uv run ty check src scripts tests

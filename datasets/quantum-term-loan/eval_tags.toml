@@ -4,14 +4,14 @@
 
 "questions/Q01" = { skills = ["lookup"] }
 "questions/Q02" = { skills = ["lookup"] }
-"questions/Q03" = { skills = ["lookup"] }
+"questions/Q03" = { skills = ["version"] }
 "questions/Q04" = { skills = ["lookup"] }
-"questions/Q05" = { skills = ["paraphrase", "lookup"] }
+"questions/Q05" = { skills = ["paraphrase"] }
 "questions/Q06" = { skills = ["lookup"] }
 "questions/Q07" = { skills = ["lookup"] }
-"questions/Q08" = { skills = ["lookup", "look-alike"] }
-"questions/Q09" = { skills = ["lookup", "look-alike"] }
-"questions/Q10" = { skills = ["lookup", "look-alike"] }
+"questions/Q08" = { skills = ["look-alike"] }
+"questions/Q09" = { skills = ["look-alike"] }
+"questions/Q10" = { skills = ["look-alike"] }
 "questions/Q11" = { skills = ["lookup"] }
 "questions/Q12" = { skills = ["lookup"] }
 "questions/Q13" = { skills = ["lookup"] }
@@ -19,15 +19,15 @@
 "questions/Q15" = { skills = ["version"] }
 "questions/Q16" = { skills = ["version"] }
 "questions/Q17" = { skills = ["lookup"] }
-"questions/Q18" = { skills = ["paraphrase", "lookup"] }
+"questions/Q18" = { skills = ["paraphrase"] }
 "questions/Q19" = { skills = ["lookup"] }
-"questions/Q20" = { skills = ["paraphrase", "lookup"] }
+"questions/Q20" = { skills = ["paraphrase"] }
 "questions/Q21" = { skills = ["lookup"] }
-"questions/Q22" = { skills = ["multi-source", "calculation"] }
+"questions/Q22" = { skills = ["calculation"] }
 "questions/Q23" = { skills = ["version"] }
 "questions/Q24" = { skills = ["version"] }
 "questions/Q25" = { skills = ["version"] }
-"questions/Q26" = { skills = ["version", "table-reading", "multi-source"] }
+"questions/Q26" = { skills = ["version", "table-reading"] }
 "questions/Q27" = { skills = ["paraphrase"] }
 "questions/Q28" = { skills = ["version"] }
 "questions/Q29" = { skills = ["version", "multi-source"] }

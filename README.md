@@ -31,7 +31,7 @@ This is mostly data. A small command-line tool hands it out, and a few scripts k
 | [fda-labels-xml](datasets/fda-labels-xml/) | The official prescribing information for 50 top-selling drugs, with section codes | Medium to hard | 87 | No: terms unclear |
 | [fda-labels-pdf](datasets/fda-labels-pdf/) | The PDF version of the drug labels, as first used in February 2026 | Hard | None | No: terms unclear |
 | [icd10-cm-code-tables](datasets/icd10-cm-code-tables/) | All 74,719 billable US diagnosis codes, their hierarchy and the index | Medium | None | Yes |
-| [codiesp-clinical-cases](datasets/codiesp-clinical-cases/) | 1,000 published clinical cases in Spanish and English, coded by professionals | Hard | 1000 | Yes |
+| [codiesp-clinical-cases](datasets/codiesp-clinical-cases/) | 1,000 published clinical cases in Spanish, with a machine-translated English version, coded by professionals | Hard | 1000 | Yes |
 | [cot-symp-icd10](datasets/cot-symp-icd10/) | 12,132 generated questions that ask for the ICD-10 code of a condition | Easy | None | No: terms unclear |
 | [mdace-code-evidence](datasets/mdace-code-evidence/) | Which characters of 354 hospital charts justify each billing code, without the charts | Hard | None | Yes |
 | [direct-lending-workbooks](datasets/direct-lending-workbooks/) | Loan lists, borrower financials and covenant tests of a fictional credit fund | Hard | 15 | Yes |
@@ -40,7 +40,7 @@ This is mostly data. A small command-line tool hands it out, and a few scripts k
 | [online-shop-database](datasets/online-shop-database/) | Customers, products and orders for an agent that writes SQL | Easy | 56 | Yes |
 | [brightline-pdfs](datasets/brightline-pdfs/) | Four short PDFs from a fictional data services company | Easy | None | Yes |
 | [seven-kingdoms-laws](datasets/seven-kingdoms-laws/) | A linked legal code for a fantasy realm, with two restricted files | Medium | 35 | Yes |
-| [company-knowledge-base](datasets/company-knowledge-base/) | Eight one-page internal documents of a fictional software company | Easy | 13 | Yes |
+| [company-knowledge-base](datasets/company-knowledge-base/) | Eight one-page documents of a fictional software company, from public FAQ to HR-only salaries | Easy | 13 | Yes |
 | [research-blog-summaries](datasets/research-blog-summaries/) | Three short summaries of AI research topics, for a first RAG lesson | Easy | None | Yes |
 <!-- end of built table -->
 

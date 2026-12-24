@@ -12,8 +12,8 @@
 "retrieval/confessed-combat" = { difficulty = "medium", skills = ["paraphrase"] }
 "retrieval/north-executioner" = { difficulty = "medium", skills = ["look-alike"] }
 "retrieval/dorne-inheritance" = { difficulty = "medium", skills = ["look-alike", "multi-source"] }
-"retrieval/pardon-restores-lands" = { difficulty = "hard", skills = ["multi-source"] }
-"retrieval/hand-pardon" = { difficulty = "hard", skills = ["multi-source"] }
+"retrieval/pardon-restores-lands" = { difficulty = "medium", skills = ["multi-source"] }
+"retrieval/hand-pardon" = { difficulty = "medium", skills = ["multi-source"] }
 "retrieval/herald-killed" = { difficulty = "hard", skills = ["multi-source", "paraphrase"] }
 "retrieval/confessed-traitor-combat" = { difficulty = "hard", skills = ["multi-source"] }
 "retrieval/multi-topic" = { difficulty = "medium", skills = ["multi-source"] }

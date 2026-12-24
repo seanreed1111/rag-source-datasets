@@ -33,6 +33,10 @@ def size_of(entry: dict) -> str:
     return f"{raw['files_to_download']} file{plural} to download{known}"
 
 
+def counts(times: dict[str, int]) -> str:
+    return ", ".join(f"{name} {number:,}" for name, number in times.items())
+
+
 def dataset_line(name: str, entry: dict) -> str:
     questions = entry["eval_cases"]["count"]
     parts = [
@@ -40,8 +44,11 @@ def dataset_line(name: str, entry: dict) -> str:
         f"{'Real' if entry['kind'] == 'real' else 'Made-up'} data, "
         f"difficulty: {entry['difficulty']}, {'/'.join(entry['formats'])}, {size_of(entry)}",
         f"**{HOW_TO_GET[entry['raw']['status']]}**",
-        f"{questions:,} test questions" if questions else "No test questions in the common format",
+        f"{questions:,} test questions ({counts(entry['eval_cases']['skills'])})"
+        if questions
+        else "0 test questions in the common format",
         f"Reuse: {entry['reuse']}",
+        f"Tags: {', '.join(entry['tags'])}",
     ]
     if entry["prompt_injections"]:
         parts.append(f"Planted attacks: {'; '.join(entry['prompt_injections'])}")

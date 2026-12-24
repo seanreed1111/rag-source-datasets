@@ -48,7 +48,11 @@ def load_index(settings: Settings) -> dict[str, dict]:
 
 def matches(entry: dict, words: list[str]) -> bool:
     keys = ("name", "title", "kind", "difficulty", "contents", "tags", "formats", "license_id")
-    text = json.dumps([entry[key] for key in keys]).casefold().replace("-", " ")
+    text = (
+        json.dumps([[entry[key] for key in keys], [*entry["eval_cases"]["skills"]]])
+        .casefold()
+        .replace("-", " ")
+    )
     wanted = (word.casefold().replace("-", " ") for word in words)
     return all(re.search(rf"\b{re.escape(word)}", text) for word in wanted)
 
@@ -93,6 +97,9 @@ class ListCommand(BaseModel):
                 f"raw files: {entry['raw']['status']}"
             )
             print(f"    tags: {', '.join(entry['tags'])}")
+            if skills := entry["eval_cases"]["skills"]:
+                tested = ", ".join(f"{skill} {times}" for skill, times in skills.items())
+                print(f"    eval cases by skill: {tested}")
 
 
 class ShowCommand(BaseModel):

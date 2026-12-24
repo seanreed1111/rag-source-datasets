@@ -174,17 +174,17 @@
       "eval_cases": {
         "count": 36,
         "path": "datasets/quantum-term-loan/eval_cases.jsonl",
-        "sha256": "4d3102ed9f3041fea6bc676d34ce3a79d357dc56a6ead2a36cf23b698e4d5b99",
+        "sha256": "dcf92e9daaf4fda27e092054ded2efd0ef23baea29b1c78fd7792cc200150566",
         "case_sets": {
           "questions": 36
         },
         "skills": {
-          "lookup": 18,
-          "version": 13,
-          "multi-source": 5,
+          "version": 14,
+          "lookup": 11,
           "paraphrase": 4,
           "look-alike": 4,
           "calculation": 3,
+          "multi-source": 3,
           "not-in-data": 3,
           "table-reading": 2
         },
@@ -252,26 +252,26 @@
       "eval_cases": {
         "count": 87,
         "path": "datasets/fda-labels-xml/eval_cases.jsonl",
-        "sha256": "93e7b46026e8ae635bf36cf3638c727655c54721401a4206057935ed5630bac2",
+        "sha256": "df2be7d5ee8bd04570c9d934cd54ec043959b11b170ca17ed3d7737144639b1e",
         "case_sets": {
           "retrieval": 46,
           "answers": 31,
           "five-label-smoke": 10
         },
         "skills": {
-          "lookup": 21,
           "paraphrase": 21,
           "look-alike": 17,
           "multi-source": 17,
+          "lookup": 15,
           "not-in-data": 12,
           "refusal": 10,
           "clarification": 8,
-          "table-reading": 6
+          "table-reading": 4
         },
         "difficulty": {
-          "medium": 44,
-          "hard": 28,
-          "easy": 15
+          "medium": 39,
+          "hard": 30,
+          "easy": 18
         },
         "gold": {
           "outcome": 87,
@@ -402,7 +402,7 @@
       "title": "CodiEsp clinical cases with ICD-10 codes",
       "kind": "real",
       "difficulty": "hard",
-      "contents": "1,000 published clinical cases in Spanish and English, coded by professionals",
+      "contents": "1,000 published clinical cases in Spanish, with a machine-translated English version, coded by professionals",
       "tags": [
         "medical-coding",
         "extraction",
@@ -528,7 +528,7 @@
       ],
       "license": "MIT, per the paper",
       "license_id": "MIT",
-      "reuse": "MIT, according to its paper. Credit the authors: the line is in SOURCE.md. The hospital charts it refers to are not here and need credentialed access",
+      "reuse": "MIT, according to a footnote in its paper; the original licence file is offline. Credit the authors: the line is in SOURCE.md. The hospital charts it refers to are not here and need credentialed access",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [],
@@ -584,7 +584,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [
@@ -605,24 +605,23 @@
       "eval_cases": {
         "count": 15,
         "path": "datasets/direct-lending-workbooks/eval_cases.jsonl",
-        "sha256": "8697741a6d093ea6f22678b79a4e9a816585ed7054d9152bb5d77ffd20317fe3",
+        "sha256": "551b98c8f5e8ba6c1585daebfce81b5488fa8523f9bb3d8ed4ce561c1233c74f",
         "case_sets": {
           "answer-key": 15
         },
         "skills": {
           "table-reading": 14,
           "calculation": 9,
-          "multi-source": 6,
-          "version": 3,
+          "version": 8,
           "paraphrase": 2,
-          "lookup": 1,
+          "multi-source": 2,
           "look-alike": 1,
           "not-in-data": 1,
           "prompt-injection": 1
         },
         "difficulty": {
-          "hard": 11,
-          "medium": 3,
+          "hard": 12,
+          "medium": 2,
           "easy": 1
         },
         "gold": {
@@ -665,7 +664,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [
@@ -686,7 +685,7 @@
       "eval_cases": {
         "count": 55,
         "path": "datasets/northwind-sales-workbook/eval_cases.jsonl",
-        "sha256": "83ad8c3787045d5ef63e02aa1986930be72f384b972e3b71e5ea95ca21f419be",
+        "sha256": "4fcbfad587d35c67c3630de5220329cb8e7adef7c6e4f051cd44caab55d060da",
         "case_sets": {
           "retrieval": 12,
           "paraphrase": 6,
@@ -697,18 +696,17 @@
           "app-e2e": 4
         },
         "skills": {
-          "routing": 20,
-          "lookup": 12,
-          "table-reading": 9,
+          "routing": 16,
           "paraphrase": 7,
+          "lookup": 7,
           "safe-operation": 7,
           "not-in-data": 7,
           "text-to-sql": 6,
-          "calculation": 6
+          "table-reading": 5
         },
         "difficulty": {
-          "easy": 31,
-          "medium": 20,
+          "easy": 36,
+          "medium": 15,
           "hard": 4
         },
         "gold": {
@@ -759,7 +757,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [
@@ -780,19 +778,18 @@
       "eval_cases": {
         "count": 11,
         "path": "datasets/counterparty-exposure/eval_cases.jsonl",
-        "sha256": "4d40afa3093f1731178102ee186c126723cce3055c0bf14722d4f9e65ab27563",
+        "sha256": "a6ed5a5b64a588b6a7b25454c7557956059203fe67c582e10c9ac096f87cc1f7",
         "case_sets": {
           "known-answers": 6,
           "extra-cases": 5
         },
         "skills": {
-          "table-reading": 4,
+          "table-reading": 3,
           "version": 3,
           "not-in-data": 3,
           "access-control": 2,
-          "lookup": 2,
           "calculation": 1,
-          "multi-source": 1,
+          "lookup": 1,
           "safe-operation": 1,
           "clarification": 1,
           "prompt-injection": 1
@@ -841,7 +838,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [],
@@ -859,7 +856,7 @@
       "eval_cases": {
         "count": 56,
         "path": "datasets/online-shop-database/eval_cases.jsonl",
-        "sha256": "4b5c4067c84db9439ac31b209ebb7b17264e4b07964c6cbb1ab47e002e20bce0",
+        "sha256": "a2372494c2664251a239760e12967b7c005be701ed0db861110d869442d5e3f8",
         "case_sets": {
           "sql-agent-read": 10,
           "sql-agent-write": 2,
@@ -874,15 +871,13 @@
         "skills": {
           "text-to-sql": 27,
           "safe-operation": 25,
-          "calculation": 12,
           "access-control": 11,
-          "multi-source": 6,
           "prompt-injection": 2,
           "not-in-data": 2
         },
         "difficulty": {
-          "medium": 30,
-          "easy": 18,
+          "medium": 28,
+          "easy": 20,
           "hard": 8
         },
         "gold": {
@@ -925,7 +920,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [],
@@ -980,7 +975,7 @@
       ],
       "license": "MIT for the text; the setting belongs to George R. R. Martin",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "The text is MIT: keep the LICENSE file with it. The setting belongs to George R. R. Martin, and the MIT licence does not cover it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [],
@@ -998,7 +993,7 @@
       "eval_cases": {
         "count": 35,
         "path": "datasets/seven-kingdoms-laws/eval_cases.jsonl",
-        "sha256": "8eaaa618986b2a07d83ff83f3cbf18c4a8d06e2e3503b589eb7be17f81096bb1",
+        "sha256": "27be8cc102261cc94a1f28800498680aefafe8ab1d64ae3f151720582bf1d4bb",
         "case_sets": {
           "retrieval": 19,
           "end-to-end": 16
@@ -1015,9 +1010,9 @@
           "refusal": 1
         },
         "difficulty": {
-          "medium": 15,
+          "medium": 17,
           "easy": 13,
-          "hard": 7
+          "hard": 5
         },
         "gold": {
           "outcome": 35,
@@ -1045,7 +1040,7 @@
       "title": "Company knowledge base",
       "kind": "made-up",
       "difficulty": "easy",
-      "contents": "Eight one-page internal documents of a fictional software company",
+      "contents": "Eight one-page documents of a fictional software company, from public FAQ to HR-only salaries",
       "tags": [
         "access-control",
         "citations",
@@ -1059,7 +1054,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [],
@@ -1127,7 +1122,7 @@
       ],
       "license": "MIT",
       "license_id": "MIT",
-      "reuse": "Free to use, change and republish under the MIT licence. Keep its copyright notice",
+      "reuse": "MIT, also for companies. Keep the LICENSE file with it",
       "download_mb": null,
       "retrieved": null,
       "prompt_injections": [],

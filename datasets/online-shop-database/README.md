@@ -10,7 +10,7 @@ Two SQL scripts. The second adds an `email` column (all `@example.com`), so ther
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
 
 - `evals/sql-agent-cases.json`: 18 cases: reads, writes, blocked and out of scope
 - `evals/production-sql-agent-cases.json`: 38 cases: adds roles, approvals and attacks; uses the version with emails

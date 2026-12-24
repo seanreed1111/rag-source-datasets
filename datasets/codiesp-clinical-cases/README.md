@@ -10,7 +10,7 @@
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](../../docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
 
 - the `*D.tsv` files (diagnosis codes) and the English texts in `raw/`. The procedure codes and evidence positions are in the other `.tsv` files.
 

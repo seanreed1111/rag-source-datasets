@@ -112,6 +112,11 @@ def _context(record: dict[str, Any], *keys: str) -> dict[str, Any]:
     return {key: record[key] for key in keys if record.get(key) is not None}
 
 
+# The original file lists sources without saying whether one is enough. For most questions any one
+# is, because later amendments repeat the whole agreement. These compare two documents.
+QUANTUM_NEEDS_EVERY_SOURCE = frozenset({"Q29", "Q32", "Q33"})
+
+
 def quantum(folder: Path) -> Iterator[EvalCase]:
     file = "evals/questions.jsonl"
     paths = {entry.id: entry.path for entry in load_downloads(folder)}
@@ -129,7 +134,7 @@ def quantum(folder: Path) -> Iterator[EvalCase]:
             expected_answer=record["answer"],
             expected_quote=record["verbatim_quote"] or None,
             expected_sources=[paths[doc_id] for doc_id in record["expected_doc_ids"]],
-            sources_needed="any",
+            sources_needed="all" if record["id"] in QUANTUM_NEEDS_EVERY_SOURCE else "any",
             original=record,
         )
 
@@ -186,7 +191,7 @@ def fda_labels(folder: Path) -> Iterator[EvalCase]:
                 Outcome.ANSWER if record["expect"] == "answered" else Outcome.REFUSE
             ],
             expected_sources=[f"raw/{slug}.xml" for slug in record.get("drugs", [])],
-            sources_needed="any",
+            sources_needed="all" if record["id"] in QUANTUM_NEEDS_EVERY_SOURCE else "any",
             original=record,
         )
 

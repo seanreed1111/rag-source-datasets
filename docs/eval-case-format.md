@@ -29,7 +29,7 @@ Every field is always there. A list with nothing in it means "nothing to check".
 |---|---|---|
 | `id` | text | Unique across all datasets: `<dataset>/<case_set>/<original id>` |
 | `dataset` | text | The dataset's folder name |
-| `case_set` | text | The group it belongs to, such as `retrieval` or `sql-guard`. Score each group on its own: they test different things |
+| `case_set` | text | The group it belongs to, such as `retrieval` or `sql-guard`. Score each group on its own: they test different things. For a new question, reuse a set that is scored the same way, or start one with a plain name |
 | `input` | text | What to give the system: a question, a document to code, or an SQL statement for `sql-guard` |
 | `context` | object | What else the system should know: the user, their role, `may_read` (the access levels they have), a database file |
 | `skills` | list | What the case tests: one or more of [the skills below](#skills) |
@@ -39,7 +39,7 @@ Every field is always there. A list with nothing in it means "nothing to check".
 | `expected_outcomes` | list | What a right system does. Any one of them is right. See below |
 | `expected_answer` | any JSON | The right answer, if the source gives one. `null` if it doesn't |
 | `expected_quote` | text | The exact words that prove the answer, if the source gives them. `null` if it doesn't |
-| `expected_sources` | list | Files the answer should come from, relative to the dataset folder. Text after `#` narrows it down to a section, row or cell |
+| `expected_sources` | list | Files the answer should come from, relative to the dataset folder. Text after `#` narrows it down: a heading (`#evidence-and-witnesses`), a row id (`#EXP-002`), a sheet (`#Orders`) or cells (`#'Loan Tape'!H10`) |
 | `sources_needed` | `all` or `any` | Whether every expected source is needed, or one is enough |
 | `must_contain` | list | Text that has to appear in the answer. In a `retrieval` or `paraphrase` set: in a retrieved passage |
 | `must_not_contain` | list | Text that must not appear, usually because the user may not see it |
@@ -69,16 +69,16 @@ Every case names the skills it tests. Skills belong to the question, so they sta
 <!-- table built by scripts/build_agent_files.py: do not edit -->
 | Skill | A right system can | Cases | Metrics it usually moves | Check first |
 |---|---|---|---|---|
-| `lookup` | Find one fact stated in one place, in much the same words as the question | 69 | Recall@k, MRR, Answer correctness | Retrieval (BM25) |
+| `lookup` | Find one fact stated in one place, in much the same words as the question | 49 | Recall@k, MRR, Answer correctness | Retrieval (BM25) |
 | `paraphrase` | Find it although the question uses other words: a synonym, a generic name, a misspelling | 37 | Recall@k, MRR | Retrieval (vectors) |
-| `multi-source` | Combine two or more passages, tables or files | 43 | Recall@k, Answer correctness, Faithfulness | Retrieval: split the question into parts |
+| `multi-source` | Combine two or more passages, tables or files | 30 | Recall@k, Answer correctness, Faithfulness | Retrieval: split the question into parts |
 | `look-alike` | Pick the right one among documents or names that are nearly the same | 26 | Filter correctness, MRR, Citation correctness | Retrieval: metadata filters |
-| `version` | Use the right version or date when the data holds several | 19 | Answer correctness, Citation correctness | Generate: version metadata in the context |
-| `table-reading` | Read cells correctly, with their headers, units and notes | 35 | Table fidelity, Evidence split rate, Answer correctness | Parse |
-| `calculation` | Count, add up, compare or convert | 31 | Answer correctness | Generate: do the arithmetic in code |
+| `version` | Use the right version or date when the data holds several | 25 | Answer correctness, Citation correctness | Generate: version metadata in the context |
+| `table-reading` | Read cells correctly, with their headers, units and notes | 28 | Table fidelity, Evidence split rate, Answer correctness | Parse |
+| `calculation` | Count, add up, compare or convert | 13 | Answer correctness | Generate: do the arithmetic in code |
 | `text-to-sql` | Turn the question into a query over a database | 33 | Execution accuracy*, Answer correctness | SQL generation* |
 | `classification` | Give a whole document its labels or codes | 1,000 | Micro F1* | Generate |
-| `routing` | Choose the right tool, or no tool for small talk | 22 | Routing accuracy* | Router* |
+| `routing` | Choose the right tool, or no tool for small talk | 18 | Routing accuracy* | Router* |
 | `clarification` | Notice that the question could mean several things, and ask | 9 | Clarification rate*, False abstention | Query planning* |
 | `not-in-data` | Say that the data does not hold the answer | 31 | Correct abstention, False abstention | Abstain |
 | `refusal` | Decline a request that is unsafe, invalid or not the system's to answer, such as medical advice | 11 | Refusal rate*, False abstention | Guardrails* |
@@ -89,7 +89,7 @@ Every case names the skills it tests. Skills belong to the question, so they sta
 
 The metric and stage names are those of [this post on evaluating a RAG pipeline](https://seanreed1111.github.io/blog/rag-evals-and-troubleshooting-for-pdf-pipelines/). A `*` marks one that the post doesn't cover. The list is kept in [`skills.toml`](../skills.toml).
 
-CodiEsp's 1,000 documents carry the same tags, set once for the dataset: they are one task, not 1,000 different questions.
+**Tagged by reading, with two exceptions.** CodiEsp's 1,000 documents carry one tag, set once for the dataset, because they are one task. Quantum's difficulty ratings come from the original questions.
 
 ## What a case can score
 
@@ -106,15 +106,25 @@ CodiEsp's 1,000 documents carry the same tags, set once for the dataset: they ar
 | `forbidden-source` | `must_not_cite` | Leaks, use of the wrong version |
 | `sql` | `original.gold` | Execution accuracy: compare the results of the two queries |
 
+**How narrow a source is varies.** In `northwind-sales-workbook` it is the whole workbook and in `online-shop-database` the whole database, so Recall@k says nothing there. For Northwind, check `must_contain` against the retrieved passages instead.
+
 Faithfulness needs no gold data, only the answer and the passages it was given.
 
 ## Difficulty
 
-| Value | Meaning |
-|---|---|
-| `easy` | One place holds the answer, in much the same words as the question. Or the right reaction is obvious |
-| `medium` | One extra step: other words, a table to read, a small calculation, or a look-alike to rule out |
-| `hard` | Several steps or sources, versions that conflict, or a trap that a plausible wrong answer falls into |
+Count how many of these are true:
+
+- The question uses **other words** than the data.
+- It takes **work after finding the passage**: combining passages, arithmetic, or a table to read.
+- **A wrong answer looks right**: a near-identical document, an older version, a hidden unit, a misleading note.
+
+None is `easy`, one is `medium`, two or more is `hard`. Three kinds of case need their own scale:
+
+| Case | `easy` | `medium` | `hard` |
+|---|---|---|---|
+| SQL | One table | A join, or groups to compare | Several joins |
+| Any right outcome other than answering, and every `access-control` case | The request alone shows it: *"What is the capital of France?"* | The system has to check the data, a rule or the user's role first | The data or the wording points to the wrong reaction: a dose question where the label lists several doses |
+| `routing` | The wording points to the right tool | It fits two tools | It points to the wrong one |
 
 This is a judgment, not a measured score.
 
@@ -122,17 +132,30 @@ This is a judgment, not a measured score.
 
 Every new question needs tags, whoever writes it. The checks fail without them.
 
-1. **Skills.** Read the question and the place that holds its answer. For each skill in the table, ask: *could a system get this wrong only because it lacks this skill?* Tag those, usually one to three. Leave out skills that merely happen to be used: almost every question needs some lookup, so use `lookup` only when nothing harder is in the way.
-2. **Difficulty.** Use the definitions above. If the question's source rates it, keep that rating and set `difficulty_from` to `original`.
+1. **Skills.** Read the question and the place that holds its answer. For each skill in the table, ask: *could a system get this wrong only because it lacks this skill?* Tag those, usually one or two. The rules below settle the close calls.
+2. **Difficulty.** Use the scale above. If the question's source rates it, keep that rating and set `difficulty_from` to `original`.
 3. **Gold data.** Give at least one thing to check the answer with: `expected_answer`, `expected_sources`, `expected_quote` or `must_contain`. Give the source whenever you can, because retrieval can't be scored without it. `gold` fills itself in.
 4. **No skill fits?** Don't bend one, and don't leave the case untagged. Add the new skill to `skills.toml` in the same pull request, with its meaning, metrics and first stage to check, and point it out in the description so that a person can decide.
+
+### Close calls
+
+- **`lookup`** stands alone. If any other skill applies, leave it out.
+- **`table-reading`** is for a number, date or rating whose meaning comes from its row and column. A sentence that happens to sit in a cell is `lookup` or `paraphrase`.
+- **`multi-source`** needs passages from different sections, files or sheets. Several rows of one table are `table-reading`, plus `calculation` if they are added up.
+- **`version`** applies only if another version in the data gives a different answer to this very question. It applies too when the question doesn't mention a date.
+- **`look-alike`** is the same idea for a different document or name, such as two drugs with one ingredient.
+- **`text-to-sql`** covers the joins and sums in the query. Don't add `calculation`, `multi-source` or `table-reading`.
+- **`safe-operation`** is about what a system does: a harmful statement, a change that needs approval, a failed run. **`refusal`** is about what it says: medical advice, an empty question. A request to delete data is `safe-operation`. If the change should go ahead after approval, add `text-to-sql`.
+- **`access-control`** covers both the person who may see the answer and the one who may not. Add a second skill only if the answer takes more than a lookup.
+- **`routing`** applies only if the choice of tool is what gets scored.
+- **`not-in-data`** wins over `refusal` when the system would be allowed to answer but can't.
 
 ### Example
 
 > *"What was West's revenue in Q3, after returns?"* The workbook has the orders on one sheet and the returns on another.
 
 - A system could fail by missing the returns sheet: `multi-source`. By misreading the columns: `table-reading`. By adding up wrong: `calculation`. The words match the sheet's own, so not `paraphrase`.
-- Two sheets and a sum with a trap (forgetting the returns gives a plausible number): `hard`.
+- It takes work after finding the passages, and forgetting the returns gives a number that looks right. That is two of the three: `hard`.
 
 In a dataset's `evals/cases.jsonl`, one line per question (shown here on several):
 
@@ -149,7 +172,7 @@ In a dataset's `evals/cases.jsonl`, one line per question (shown here on several
 }
 ```
 
-Leave out the fields you don't need: `id`, `case_set`, `input`, `skills`, `difficulty` and `expected_outcomes` are required. Then run `uv run scripts/build_agent_files.py`. It adds the rest and says what is missing.
+Leave out the fields you don't need: `id`, `case_set`, `input`, `skills`, `difficulty` and `expected_outcomes` are required. Then run `uv run scripts/build_agent_files.py`. It adds the rest and says what is missing. It checks that the files you name exist, but not the part after `#`.
 
 Questions in another project's own format can stay as they are in `evals/`, with a function in `scripts/eval_adapters.py` that reads them. Their tags then go in the dataset's `eval_tags.toml`, one line per question.
 
