@@ -1,0 +1,4 @@
+# Dataset files are kept byte for byte as downloaded: no line-ending changes, no text diffs for huge files.
+datasets/*/raw/** -text
+datasets/*/derived/** -text
+datasets/*/evals/** -text
