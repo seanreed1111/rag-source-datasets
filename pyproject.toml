@@ -1,0 +1,42 @@
+[project]
+name = "rag-source-datasets"
+version = "0.1.0"
+description = "Source documents, tables and test questions for RAG projects, one folder per dataset."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx2==2.18.1",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.8",
+    "ty==1.5.0",
+]
+
+[tool.uv]
+package = false  # a data repo with two scripts, not a library
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+src = ["scripts", "tests"]
+extend-exclude = ["datasets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["S101"]  # assert is how pytest tests are written
+
+[tool.ty.environment]
+extra-paths = ["scripts"]
