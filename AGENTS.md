@@ -31,6 +31,8 @@ The first run downloads about 20 MB, takes a few seconds and leaves about 170 MB
 
 **Test cases.** Load `data/rag/<dataset>/eval_cases.jsonl`: one JSON object per line, the same fields for every dataset. [docs/eval-case-format.md](docs/eval-case-format.md) explains them.
 
+**Search questions over the clinical cases** are not in that file. [docs/how-the-clinical-search-questions-were-built.md](docs/how-the-clinical-search-questions-were-built.md) has a script that builds 761 of them, and the limits to state with any score.
+
 **Choose cases by tag.** Every case has the skills it tests, a difficulty and the kinds of gold data it carries. This needs no fetch first:
 
 ```bash

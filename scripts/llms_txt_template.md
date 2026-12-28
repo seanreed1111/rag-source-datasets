@@ -91,6 +91,7 @@ This is one person's collection, provided as it is, without warranty. The drug l
 
 - [AGENTS.md]({{raw}}/main/AGENTS.md): every command, exit code and rule, and how to add a dataset or question
 - [Test question format]({{raw}}/main/docs/eval-case-format.md): every field, what each skill means, how to tag a question, and which metrics each skill usually moves
+- [How the 761 clinical search questions were built]({{raw}}/main/docs/how-the-clinical-search-questions-were-built.md): a search test over the CodiEsp reports that isn't in the common format, with a script to rebuild it and its limits
 - [catalog.json]({{raw}}/main/catalog.json): this list as JSON, with sizes, paths, counts and checksums
 - [Block for a project's AGENTS.md]({{raw}}/main/docs/agents-md-block-for-other-projects.md): the text that `rag-data agents-md` prints
 - [LICENSE]({{raw}}/main/LICENSE): MIT, for the author's own work
