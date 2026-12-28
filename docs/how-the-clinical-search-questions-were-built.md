@@ -147,19 +147,32 @@ The coders read the Spanish text. The English is a machine translation, and what
 
 They are entries from a code table, not searches by a person.
 
-- **Table words.** "Unspecified" is in 317 of the 761 questions and in 2 of the 1,000 reports. A keyword search gives such a rare word a lot of weight, although it says nothing about the condition. In a first experiment with BM25, a standard formula for ranking by keywords, most of the gain from tuning its settings went away once this one word was removed. That result is provisional: it used a hand-written BM25, not a published library.
+- **Table words.** "Unspecified" is in 317 of the 761 questions and in 2 of the 1,000 reports. A keyword search gives such a rare word a lot of weight, although it says nothing about the condition. [What that does to a score](#one-word-can-decide-a-score) is measured below.
 - **Formal words.** The question for kidney stones is "Calculus of kidney". None of its 23 right reports contains the word "calculus".
+
+### One word can decide a score
+
+BM25 is a standard formula for ranking by keywords, with two settings you can tune. Here they were picked on the tuning half. The table shows how often a right report came first for the 390 held-out questions:
+
+| Wording of the questions | Default settings | Tuned settings |
+|---|---|---|
+| Official | 35.1% | 42.8% |
+| "Unspecified" removed | 47.9% | 49.0% |
+
+With the official wording, tuning looks like a clear win. But removing one word helps more than tuning does, and after that tuning adds at most a small gain. How sure that gain is depends on how the questions are split. The 1 point here could be chance. In a stricter split that kept related codes in the same half, it was 2.6 points and just clear of chance.
+
+Measured with the bm25s library, version 0.3.17. The check on this word was added after seeing which questions changed, not planned beforehand.
 
 ### The two halves are not fully independent
 
-Closely related codes can land on both sides. "Generalized abdominal pain" (`R10.84`) is a tuning question and "Unspecified abdominal pain" (`R10.9`) is held out. The first three characters of a code name its family. The questions come from 436 families, and 85 of them are in both halves, with 320 questions between them. A gain on the held-out half can therefore look a little better than it would on truly new questions.
+Closely related codes can land on both sides. "Generalized abdominal pain" (`R10.84`) is a tuning question and "Unspecified abdominal pain" (`R10.9`) is held out. The first three characters of a code name its family. The questions come from 436 families, and 85 of them are in both halves, with 320 questions between them. A gain on the held-out half can therefore look a little better than it would on truly new questions. That isn't what made tuning look good above: with the official wording, it still helped in all 200 random splits that kept each family together.
 
 For a stricter check, keep each family together: in the script, replace `code.encode()` with `code[:3].encode()`. That gives 380 tuning and 381 held-out questions.
 
 ## If you use them
 
 - ✅ **Compare two search setups on the same questions.** That is what they are good for.
-- ✅ **Read some of the failures** before you change a setting. One odd word can cause hundreds of them.
+- ✅ **Read some of the failures** before you change a setting. [One odd word](#one-word-can-decide-a-score) can cause dozens of them.
 - ✅ **Report the commit** you fetched and which half a score comes from.
 - ❌ **Don't read a score as "how well search works for doctors".** These aren't their questions, and the right answers aren't diagnoses.
 - ❌ **Don't choose settings on the held-out half.** Then nothing is left to check them with.
