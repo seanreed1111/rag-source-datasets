@@ -10,7 +10,7 @@ The diagnosis codes used on US medical records and claims: 74,719 billable codes
 
 ## Test questions
 
-None yet.
+None in the common format. The descriptions do serve as questions elsewhere: 761 of them become searches over the reports in [codiesp-clinical-cases](../codiesp-clinical-cases/). [How those questions were built](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/how-the-clinical-search-questions-were-built.md).
 
 ## What's easy
 

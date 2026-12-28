@@ -46,6 +46,8 @@ This is mostly data. A small command-line tool hands it out, and a few scripts k
 
 Difficulty is my judgment of how hard it is to retrieve correct answers, not a measured score. [`catalog.json`](catalog.json) holds the same index for programs, with tags, licences, sizes and paths.
 
+One more question set isn't in the table: 761 searches over the clinical cases, built from the diagnosis codes. [How they were built](docs/how-the-clinical-search-questions-were-built.md) has the script and explains what a score on them does and doesn't tell you.
+
 ### Files that need a download
 
 Some rows don't say "Yes". The fetch command downloads those files for you:
