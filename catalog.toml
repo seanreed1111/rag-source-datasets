@@ -27,7 +27,7 @@ license = "Public SEC filings; the SEC says EDGAR content is free to access and 
 license_id = "public-record"
 reuse = "Free to access and reuse, according to the SEC"
 raw_files = "commit-after-download"
-evals = "36 questions with answers and quotes"
+evals = "91 questions with answers and quotes"
 used_in = ["credit-agreement-rag", "idempotent-ingestion-pipeline"]
 
 [datasets.fda-labels-xml]

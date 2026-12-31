@@ -42,10 +42,11 @@ If a file fails, run the download line again: finished files are skipped. If it 
 
 ## Test questions
 
-**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these originals:
+**To load them, use [`eval_cases.jsonl`](eval_cases.jsonl):** every case in [one shape](https://github.com/seanreed1111/rag-source-datasets/blob/main/docs/eval-case-format.md). It is built from these files:
 
 - `evals/questions.jsonl`: 36 questions: 13 easy, 8 medium, 15 hard, with the answer, section and verbatim quote
 - `evals/quantum-eval-questions-with-difficulty-reasons.xlsx`: the same questions with a reason for each rating, and an inventory of the filings
+- `evals/cases.jsonl`: 55 more questions, Q37 to Q91: 5 easy, 19 medium, 31 hard. The first 36 cite five of the filings, and these cite the other fourteen too. `original` holds the reason for each rating, every quote and the notes. The answers were checked against the filings by a session that didn't write them
 
 ## What's easy
 
@@ -54,7 +55,7 @@ If a file fails, run the download line again: finished files are skipped. If it 
 
 ## What's hard
 
-- **Old and new text run together.** Three full copies are redlines, so plain extraction gives "LIBORSOFR".
+- **Old and new text run together.** All five full copies are redlines, so plain extraction gives "LIBORSOFR" and "3.506.00:1.00".
 - **Every old answer is still in the corpus,** worded like the current one.
 - **Near-duplicates crowd the results.** One clause can appear in up to six full copies.
 - **One document is missing.** An August 2025 extension is mentioned but was not found on EDGAR.

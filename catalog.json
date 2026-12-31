@@ -173,35 +173,36 @@
         "needs_sec_contact": true
       },
       "eval_cases": {
-        "count": 36,
+        "count": 91,
         "path": "datasets/quantum-term-loan/eval_cases.jsonl",
-        "sha256": "dcf92e9daaf4fda27e092054ded2efd0ef23baea29b1c78fd7792cc200150566",
+        "sha256": "0f3a9b62453eb5c073aa676162cb355daaff418f7745007562acb6b1f5585a76",
         "case_sets": {
-          "questions": 36
+          "questions": 91
         },
         "skills": {
-          "version": 14,
-          "lookup": 11,
-          "paraphrase": 4,
-          "look-alike": 4,
-          "calculation": 3,
-          "multi-source": 3,
-          "not-in-data": 3,
-          "table-reading": 2
+          "version": 31,
+          "multi-source": 21,
+          "calculation": 19,
+          "lookup": 16,
+          "paraphrase": 14,
+          "look-alike": 11,
+          "not-in-data": 9,
+          "table-reading": 7
         },
         "difficulty": {
-          "hard": 15,
-          "easy": 13,
-          "medium": 8
+          "hard": 46,
+          "medium": 27,
+          "easy": 18
         },
         "gold": {
-          "outcome": 36,
-          "answer": 36,
-          "source": 34,
-          "quote": 34
+          "outcome": 91,
+          "answer": 91,
+          "source": 89,
+          "quote": 89
         },
-        "note": "36 questions with answers and quotes",
+        "note": "91 questions with answers and quotes",
         "original_files": [
+          "datasets/quantum-term-loan/evals/cases.jsonl",
           "datasets/quantum-term-loan/evals/quantum-eval-questions-with-difficulty-reasons.xlsx",
           "datasets/quantum-term-loan/evals/questions.jsonl"
         ]
