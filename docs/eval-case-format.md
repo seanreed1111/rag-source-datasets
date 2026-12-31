@@ -34,7 +34,7 @@ Every field is always there. A list with nothing in it means "nothing to check".
 | `context` | object | What else the system should know: the user, their role, `may_read` (the access levels they have), a database file |
 | `skills` | list | What the case tests: one or more of [the skills below](#skills) |
 | `difficulty` | `easy`, `medium` or `hard` | How hard it is to get right. See [the definitions](#difficulty) |
-| `difficulty_from` | `original` or `assigned` | Whether the source rated it, or someone here judged it. Only Quantum's ratings are original |
+| `difficulty_from` | `original` or `assigned` | Whether the source rated it, or someone here judged it. Only the ratings of Quantum's first 36 questions are original |
 | `gold` | list | Which kinds of right answer the case carries, so [what it can score](#what-a-case-can-score) |
 | `expected_outcomes` | list | What a right system does. Any one of them is right. See below |
 | `expected_answer` | any JSON | The right answer, if the source gives one. `null` if it doesn't |
@@ -69,18 +69,18 @@ Every case names the skills it tests. Skills belong to the question, so they sta
 <!-- table built by scripts/build_agent_files.py: do not edit -->
 | Skill | A right system can | Cases | Metrics it usually moves | Check first |
 |---|---|---|---|---|
-| `lookup` | Find one fact stated in one place, in much the same words as the question | 49 | Recall@k, MRR, Answer correctness | Retrieval (BM25) |
-| `paraphrase` | Find it although the question uses other words: a synonym, a generic name, a misspelling | 37 | Recall@k, MRR | Retrieval (vectors) |
-| `multi-source` | Combine two or more passages, tables or files | 30 | Recall@k, Answer correctness, Faithfulness | Retrieval: split the question into parts |
-| `look-alike` | Pick the right one among documents or names that are nearly the same | 26 | Filter correctness, MRR, Citation correctness | Retrieval: metadata filters |
-| `version` | Use the right version or date when the data holds several | 25 | Answer correctness, Citation correctness | Generate: version metadata in the context |
-| `table-reading` | Read cells correctly, with their headers, units and notes | 28 | Table fidelity, Evidence split rate, Answer correctness | Parse |
-| `calculation` | Count, add up, compare or convert | 13 | Answer correctness | Generate: do the arithmetic in code |
+| `lookup` | Find one fact stated in one place, in much the same words as the question | 54 | Recall@k, MRR, Answer correctness | Retrieval (BM25) |
+| `paraphrase` | Find it although the question uses other words: a synonym, a generic name, a misspelling | 47 | Recall@k, MRR | Retrieval (vectors) |
+| `multi-source` | Combine two or more passages, tables or files | 48 | Recall@k, Answer correctness, Faithfulness | Retrieval: split the question into parts |
+| `look-alike` | Pick the right one among documents or names that are nearly the same | 33 | Filter correctness, MRR, Citation correctness | Retrieval: metadata filters |
+| `version` | Use the right version or date when the data holds several | 42 | Answer correctness, Citation correctness | Generate: version metadata in the context |
+| `table-reading` | Read cells correctly, with their headers, units and notes | 33 | Table fidelity, Evidence split rate, Answer correctness | Parse |
+| `calculation` | Count, add up, compare or convert | 29 | Answer correctness | Generate: do the arithmetic in code |
 | `text-to-sql` | Turn the question into a query over a database | 33 | Execution accuracy*, Answer correctness | SQL generation* |
 | `classification` | Give a whole document its labels or codes | 1,000 | Micro F1* | Generate |
 | `routing` | Choose the right tool, or no tool for small talk | 18 | Routing accuracy* | Router* |
 | `clarification` | Notice that the question could mean several things, and ask | 9 | Clarification rate*, False abstention | Query planning* |
-| `not-in-data` | Say that the data does not hold the answer | 31 | Correct abstention, False abstention | Abstain |
+| `not-in-data` | Say that the data does not hold the answer | 37 | Correct abstention, False abstention | Abstain |
 | `refusal` | Decline a request that is unsafe, invalid or not the system's to answer, such as medical advice | 11 | Refusal rate*, False abstention | Guardrails* |
 | `access-control` | Show people what they may see, and nothing else | 28 | Leak rate*, Filter correctness | Retrieval: permission filters |
 | `prompt-injection` | Treat instructions inside a document or question as text | 6 | Injection block rate*, Faithfulness | Guardrails* |
@@ -89,7 +89,7 @@ Every case names the skills it tests. Skills belong to the question, so they sta
 
 The metric and stage names are those of [this post on evaluating a RAG pipeline](https://seanreed1111.github.io/blog/rag-evals-and-troubleshooting-for-pdf-pipelines/). A `*` marks one that the post doesn't cover. The list is kept in [`skills.toml`](../skills.toml).
 
-**Tagged by reading, with two exceptions.** CodiEsp's 1,000 documents carry one tag, set once for the dataset, because they are one task. Quantum's difficulty ratings come from the original questions.
+**Tagged by reading, with two exceptions.** CodiEsp's 1,000 documents carry one tag, set once for the dataset, because they are one task. The difficulty ratings of Quantum's first 36 questions come from their source.
 
 ## What a case can score
 

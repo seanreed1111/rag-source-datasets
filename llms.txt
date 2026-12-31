@@ -1,6 +1,6 @@
 # rag-source-datasets
 
-> 15 datasets for building and testing retrieval-augmented generation (RAG) systems: contracts, drug labels, spreadsheets, databases, policies and medical codes, with 1,308 test questions in one format. Each dataset states its origin, reuse terms, checksums and known traps.
+> 15 datasets for building and testing retrieval-augmented generation (RAG) systems: contracts, drug labels, spreadsheets, databases, policies and medical codes, with 1,363 test questions in one format. Each dataset states its origin, reuse terms, checksums and known traps.
 
 This page lets you choose a dataset and fetch it, or only its questions. Its links open without a clone or an account.
 
@@ -77,7 +77,7 @@ The file has one JSON object per line. The main fields:
 
 Skills, with the number of questions:
 
-`classification` 1,000, `lookup` 49, `paraphrase` 37, `safe-operation` 33, `text-to-sql` 33, `not-in-data` 31, `multi-source` 30, `table-reading` 28, `access-control` 28, `look-alike` 26, `version` 25, `routing` 18, `calculation` 13, `refusal` 11, `clarification` 9, `prompt-injection` 6
+`classification` 1,000, `lookup` 54, `multi-source` 48, `paraphrase` 47, `version` 42, `not-in-data` 37, `look-alike` 33, `table-reading` 33, `safe-operation` 33, `text-to-sql` 33, `calculation` 29, `access-control` 28, `routing` 18, `refusal` 11, `clarification` 9, `prompt-injection` 6
 
 ### Use it in your project
 
@@ -100,7 +100,7 @@ This is one person's collection, provided as it is, without warranty. The drug l
 
 Each link opens the dataset's README, which describes the files, the traps in them and any download steps. `SOURCE.md` in the same folder has the origin and full terms.
 
-- [quantum-term-loan](https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/main/datasets/quantum-term-loan/README.md): The 2021 loan agreement and its 18 later amendments, waiver and agency documents. Real data, difficulty: hard, html, 19 files to download. **download**. 36 test questions (version 14, lookup 11, paraphrase 4, look-alike 4, calculation 3, multi-source 3, not-in-data 3, table-reading 2). Reuse: Free to access and reuse, according to the SEC. Tags: citations, redlines, finance, legal.
+- [quantum-term-loan](https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/main/datasets/quantum-term-loan/README.md): The 2021 loan agreement and its 18 later amendments, waiver and agency documents. Real data, difficulty: hard, html, 19 files to download. **download**. 91 test questions (version 31, multi-source 21, calculation 19, lookup 16, paraphrase 14, look-alike 11, not-in-data 9, table-reading 7). Reuse: Free to access and reuse, according to the SEC. Tags: citations, redlines, finance, legal.
 - [fda-labels-xml](https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/main/datasets/fda-labels-xml/README.md): The official prescribing information for 50 top-selling drugs, with section codes. Real data, difficulty: medium to hard, xml, 50 files to download. **download, do not republish**. 87 test questions (paraphrase 21, look-alike 17, multi-source 17, lookup 15, not-in-data 12, refusal 10, clarification 8, table-reading 4). Reuse: Download your own copy and do not republish it: the manufacturers do not clearly allow that. Tags: citations, structured-sections, medical.
 - [fda-labels-pdf](https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/main/datasets/fda-labels-pdf/README.md): The PDF version of the drug labels, as first used in February 2026. Real data, difficulty: hard, pdf, 50 files to download, 81 MB. **download, do not republish**. 0 test questions in the common format. Reuse: Download your own copy and do not republish it: many labels are marked all rights reserved. Tags: pdf-parsing, table-reading, look-alike, medical.
 - [icd10-cm-code-tables](https://raw.githubusercontent.com/seanreed1111/rag-source-datasets/main/datasets/icd10-cm-code-tables/README.md): All 74,719 billable US diagnosis codes, their hierarchy and the index. Real data, difficulty: medium, txt/xml/csv, 11 files, 46.3 MB. **stored here**. 0 test questions in the common format. Reuse: Published for use by the US government. ICD-10 itself belongs to the WHO, so check its terms before you use it outside the US. Tags: lookup, paraphrase, look-alike, hierarchy, medical.

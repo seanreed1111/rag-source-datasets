@@ -27,7 +27,7 @@ This is mostly data. A small command-line tool hands it out, and a few scripts k
 <!-- table built by scripts/build_agent_files.py: do not edit -->
 | Dataset | What it is | Difficulty | Test cases | Raw files here? |
 |---|---|---|---|---|
-| [quantum-term-loan](datasets/quantum-term-loan/) | The 2021 loan agreement and its 18 later amendments, waiver and agency documents | Hard | 36 | Not yet: download first |
+| [quantum-term-loan](datasets/quantum-term-loan/) | The 2021 loan agreement and its 18 later amendments, waiver and agency documents | Hard | 91 | Not yet: download first |
 | [fda-labels-xml](datasets/fda-labels-xml/) | The official prescribing information for 50 top-selling drugs, with section codes | Medium to hard | 87 | No: terms unclear |
 | [fda-labels-pdf](datasets/fda-labels-pdf/) | The PDF version of the drug labels, as first used in February 2026 | Hard | None | No: terms unclear |
 | [icd10-cm-code-tables](datasets/icd10-cm-code-tables/) | All 74,719 billable US diagnosis codes, their hierarchy and the index | Medium | None | Yes |
