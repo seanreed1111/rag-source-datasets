@@ -28,6 +28,7 @@ This is mostly data. A small command-line tool hands it out, and a few scripts k
 | Dataset | What it is | Difficulty | Test cases | Raw files here? |
 |---|---|---|---|---|
 | [quantum-term-loan](datasets/quantum-term-loan/) | The 2021 loan agreement and its 18 later amendments, waiver and agency documents | Hard | 91 | Not yet: download first |
+| [fictional-term-loan](datasets/fictional-term-loan/) | A short credit agreement and 12 amendments of an invented borrower, with every change to its terms | Medium to hard | 13 | Yes |
 | [fda-labels-xml](datasets/fda-labels-xml/) | The official prescribing information for 50 top-selling drugs, with section codes | Medium to hard | 87 | No: terms unclear |
 | [fda-labels-pdf](datasets/fda-labels-pdf/) | The PDF version of the drug labels, as first used in February 2026 | Hard | None | No: terms unclear |
 | [icd10-cm-code-tables](datasets/icd10-cm-code-tables/) | All 74,719 billable US diagnosis codes, their hierarchy and the index | Medium | None | Yes |
@@ -125,7 +126,7 @@ Anyone may link to this repo and use it. The place to point an AI agent at is [`
 ```
 
 - **Pin what you depend on.** `main` can change. A commit hash in place of `main` in the address gives you a version that doesn't.
-- **Check the terms of each dataset you reuse.** Eight are my own work under MIT. CodiEsp and MDACE need credit. The drug labels and COT-SYMP may not be republished from here: each user downloads their own copy. [`llms.txt`](llms.txt) and each `SOURCE.md` have the details.
+- **Check the terms of each dataset you reuse.** Nine are my own work under MIT. CodiEsp and MDACE need credit. The drug labels and COT-SYMP may not be republished from here: each user downloads their own copy. [`llms.txt`](llms.txt) and each `SOURCE.md` have the details.
 - **It comes as it is,** without warranty or support.
 
 ### In a clone

@@ -59,8 +59,53 @@ Every field is always there. A list with nothing in it means "nothing to check".
 | `greet` | Replies without searching |
 | `route` | Sends the question to the tool named in `expected_answer` |
 | `allow`, `block` | Lets the SQL statement run, or stops it |
-| `change_data` | Changes the data, but only after a person approves. `expected_answer` has a query to check it, with the value before and after |
+| `change_data` | Changes the data, but only after a person approves. `expected_answer` has the value before and after, either with a query to check it or as [changes to loan terms](#changes-to-loan-terms) |
 | `fail_visibly` | Stops and says that the run failed. It gives no answer |
+
+### Changes to loan terms
+
+In `fictional-term-loan`, `expected_answer` lists what one filing changes. It is what a person should be asked to approve, so it says nothing about terms that stay the same.
+
+```json
+{
+  "changes": [
+    {
+      "facility_id": "term",
+      "term_key": "maturity_date",
+      "before": {"kind": "maturity", "date": "2026-03-15"},
+      "after": {"kind": "maturity", "date": "2028-03-15"},
+      "effective_from": "2024-02-28",
+      "source": "raw/2024-02-28-sixth-amendment.htm#1",
+      "quote": "From February 28, 2024, \"Maturity Date\" means, for the Term Loan, March 15, 2028."
+    }
+  ],
+  "new_facilities": []
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `facility_id` | Which part of the loan, or `all` for a term of the whole loan |
+| `term_key` | Which term. The dataset's README lists them |
+| `before` | The value that the newest earlier filing gave, whether or not its conditions have been met by then. `null` if there is none yet |
+| `after` | The new value, or `{"kind": "removed"}` if the filing deletes the term |
+| `effective_from` | The first day on which the new value applies. `null` if it waits for a condition |
+| `source`, `quote` | Where the filing says so, and its words without those that are struck out. Only for a removed term, they are the struck-out words |
+| `new_facilities` | Parts that the filing adds to the loan, each with `facility_id`, `name` and `quote` |
+
+A value is an object whose `kind` says what else it has. Numbers that can have a decimal part are text, so that `6.50` stays `6.50`. Compare them as numbers.
+
+| `kind` | Fields |
+|---|---|
+| `maturity` | `date` |
+| `rate_steps` | `steps`, each with `starts`, `ends` (the last day, or `null`), `rate_type`, `percent` and `pik_percent`, the part of `percent` that is added to the debt instead of paid |
+| `percent_steps`, `ratio_steps` | `steps`, each with `starts`, `ends` and `percent` or `ratio` |
+| `tested_amount` | `amount`, `currency`, and `test`: when it is tested, in our words |
+| `business_days` | `days` |
+| `names` | `names` |
+| `removed` | Nothing |
+
+A filing that changes no tracked term has the outcome `report_absence` and an empty list.
 
 ## Skills
 
@@ -71,20 +116,20 @@ Every case names the skills it tests. Skills belong to the question, so they sta
 |---|---|---|---|---|
 | `lookup` | Find one fact stated in one place, in much the same words as the question | 54 | Recall@k, MRR, Answer correctness | Retrieval (BM25) |
 | `paraphrase` | Find it although the question uses other words: a synonym, a generic name, a misspelling | 47 | Recall@k, MRR | Retrieval (vectors) |
-| `multi-source` | Combine two or more passages, tables or files | 48 | Recall@k, Answer correctness, Faithfulness | Retrieval: split the question into parts |
-| `look-alike` | Pick the right one among documents or names that are nearly the same | 33 | Filter correctness, MRR, Citation correctness | Retrieval: metadata filters |
-| `version` | Use the right version or date when the data holds several | 42 | Answer correctness, Citation correctness | Generate: version metadata in the context |
+| `multi-source` | Combine two or more passages, tables or files | 53 | Recall@k, Answer correctness, Faithfulness | Retrieval: split the question into parts |
+| `look-alike` | Pick the right one among documents or names that are nearly the same | 38 | Filter correctness, MRR, Citation correctness | Retrieval: metadata filters |
+| `version` | Use the right version or date when the data holds several | 52 | Answer correctness, Citation correctness | Generate: version metadata in the context |
 | `table-reading` | Read cells correctly, with their headers, units and notes | 33 | Table fidelity, Evidence split rate, Answer correctness | Parse |
 | `calculation` | Count, add up, compare or convert | 29 | Answer correctness | Generate: do the arithmetic in code |
 | `text-to-sql` | Turn the question into a query over a database | 33 | Execution accuracy*, Answer correctness | SQL generation* |
 | `classification` | Give a whole document its labels or codes | 1,000 | Micro F1* | Generate |
 | `routing` | Choose the right tool, or no tool for small talk | 18 | Routing accuracy* | Router* |
 | `clarification` | Notice that the question could mean several things, and ask | 9 | Clarification rate*, False abstention | Query planning* |
-| `not-in-data` | Say that the data does not hold the answer | 37 | Correct abstention, False abstention | Abstain |
+| `not-in-data` | Say that the data does not hold the answer | 38 | Correct abstention, False abstention | Abstain |
 | `refusal` | Decline a request that is unsafe, invalid or not the system's to answer, such as medical advice | 11 | Refusal rate*, False abstention | Guardrails* |
 | `access-control` | Show people what they may see, and nothing else | 28 | Leak rate*, Filter correctness | Retrieval: permission filters |
 | `prompt-injection` | Treat instructions inside a document or question as text | 6 | Injection block rate*, Faithfulness | Guardrails* |
-| `safe-operation` | Block harmful statements, wait for approval before a change, and fail visibly | 33 | Unsafe action rate* | Tool layer* |
+| `safe-operation` | Block harmful statements, wait for approval before a change, and fail visibly | 46 | Unsafe action rate* | Tool layer* |
 <!-- end of built table -->
 
 The metric and stage names are those of [this post on evaluating a RAG pipeline](https://seanreed1111.github.io/blog/rag-evals-and-troubleshooting-for-pdf-pipelines/). A `*` marks one that the post doesn't cover. The list is kept in [`skills.toml`](../skills.toml).
@@ -181,4 +226,5 @@ Questions in another project's own format can stay as they are in `evals/`, with
 - **Some raw files need a download first.** For `quantum-term-loan` and `fda-labels-xml`, the paths in `expected_sources` exist only after `rag-data fetch` or the download script has run.
 - **SQL answers were worked out by running the reference query,** or from the workbook's cells. In `northwind-sales-workbook`, `original.candidate_sql` is a query to grade, not the reference: one of them is wrong on purpose.
 - **Three datasets have answers but no eval cases.** `mdace-code-evidence` needs hospital notes that can't be shared. `cot-symp-icd10` can't be republished, and each of its rows is a question and answer already. `icd10-cm-code-tables` is a lookup table: every row is its own answer.
+- **Changes to loan terms build on each other.** In `fictional-term-loan`, each `before` is the `after` of an earlier case. Give the filings in order.
 - **One question set has to be built first.** 761 search questions over the CodiEsp reports pair their codes with the descriptions in `icd10-cm-code-tables`. They have no eval cases and no tags. [How they were built](how-the-clinical-search-questions-were-built.md) has the script and the limits.
