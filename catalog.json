@@ -215,6 +215,80 @@
       },
       "fetch": "rag-data fetch quantum-term-loan --to <folder>"
     },
+    "fictional-term-loan": {
+      "name": "fictional-term-loan",
+      "title": "Fictional term loan and its twelve amendments",
+      "kind": "made-up",
+      "difficulty": "medium to hard",
+      "contents": "A short credit agreement and 12 amendments of an invented borrower, with every change to its terms",
+      "tags": [
+        "version",
+        "redlines",
+        "look-alike",
+        "multi-source",
+        "extraction",
+        "approvals",
+        "safe-operation",
+        "finance",
+        "legal"
+      ],
+      "formats": [
+        "html"
+      ],
+      "license": "MIT",
+      "license_id": "MIT",
+      "reuse": "MIT",
+      "download_mb": null,
+      "start_with": "raw/2021-03-15-credit-agreement.htm: the file names start with the date, and each filing builds on those before it",
+      "retrieved": null,
+      "prompt_injections": [],
+      "used_in": [
+        "durable-loan-agent-mcp-hitl"
+      ],
+      "may_republish": true,
+      "raw": {
+        "status": "in the repo",
+        "files_in_repo": 13,
+        "bytes_in_repo": 13533,
+        "files_to_download": 0,
+        "needs_sec_contact": false
+      },
+      "eval_cases": {
+        "count": 13,
+        "path": "datasets/fictional-term-loan/eval_cases.jsonl",
+        "sha256": "7a2b03d167b3e637649b17efa49bd99fdd812f5725128b4a6b3a1da674b395d1",
+        "case_sets": {
+          "loan-term-changes": 13
+        },
+        "skills": {
+          "safe-operation": 13,
+          "version": 10,
+          "multi-source": 5,
+          "look-alike": 5,
+          "not-in-data": 1
+        },
+        "difficulty": {
+          "hard": 9,
+          "medium": 4
+        },
+        "gold": {
+          "outcome": 13,
+          "source": 13,
+          "answer": 13
+        },
+        "note": "13 cases, one for each filing, with every changed term before and after",
+        "original_files": [
+          "datasets/fictional-term-loan/evals/cases.jsonl"
+        ]
+      },
+      "paths": {
+        "readme": "datasets/fictional-term-loan/README.md",
+        "source_and_licence": "datasets/fictional-term-loan/SOURCE.md",
+        "checksums": "datasets/fictional-term-loan/checksums.sha256",
+        "downloads": null
+      },
+      "fetch": "rag-data fetch fictional-term-loan --to <folder>"
+    },
     "fda-labels-xml": {
       "name": "fda-labels-xml",
       "title": "FDA drug labels, 50 drugs, structured XML",
